@@ -54,3 +54,6 @@ Located official python-proton-core stable 9bd4662ddde2d439e4e8c900f0431e23958bd
 
 ## L01.5.4 — JSON prototype decision and Entware preflight (02/12/2026)
 Operator accepts local JSON without additional encryption at lab stage; keep minimal permissions/no secrets in Git/logs. Public Entware feed confirms most direct dependencies, aiohttp/python-gnupg names absent from index search. 13 pure mock lifecycle assertions passed V8; no real auth or code deployment. Targeted physical read-only preflight prepared. [Evidence](L01_ENTWARE_CORE.md). No Actions/original changes.
+
+## L01.5.4a — physical preflight (02/12/2026)
+Actual operator output confirms aarch64, 3.4G available, no /opt/bin/python3, eight candidate packages available and not-installed. aiohttp/gnupg exact package queries empty. No import or TLS probe executed. Prepared opkg --noaction dependency simulation, no index update/install. [Evidence](L01_ENTWARE_PREFLIGHT.md). No new tests/CI/original changes.
