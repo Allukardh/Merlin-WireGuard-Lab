@@ -60,3 +60,6 @@ Actual operator output confirms aarch64, 3.4G available, no /opt/bin/python3, ei
 
 ## L01.5.4b — failed dependency simulation (02/12/2026)
 Operator reports delay; actual log confirms --noaction downloads, python3-light download wget8 and subsequent integrity mismatch, exit255. 36-package pre-run base only; not a complete closure. Narrow recovery index refresh + targeted simulation, no force or actual install. [Evidence](L01_ENTWARE_SIMULATION_FAILURE.md). No new tests/CI/original changes.
+
+## L01.5.4c — targeted recovery PASS (02/12/2026)
+Actual RDM output confirms index update and six-package python3-light --noaction simulation exit0. Operator suspects WAN congestion and asks continue without diagnosing. Cause unknown. Skip full simulation repetition; scoped actual eight-package install prepared with post-run inventory, remaining closure risk noted. [Evidence](L01_ENTWARE_RECOVERY.md). No new synthetic tests, Actions or original changes.
