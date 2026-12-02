@@ -72,3 +72,6 @@ Actual complete log confirms libzstd install_exit0, 80 packages and all 11 local
 
 ## L01.5.4f — isolated wheel acquisition PASS, installation FAIL (02/12/2026)
 Actual log confirms ten wheels resolved/downloaded, installation exit2 due to pip installer ImportError from audit hook. Upstream 26.2.1 source reveals eager-import failure can be masked. Prepared direct import/package ownership/target diagnostic with no network or mutations. [Evidence](L01_PIP_INSTALL_FAILURE.md). No new synthetic or successful import checks, no Core/auth/CI/original changes.
+
+## L01.5.4g — root cause confirmed (02/12/2026)
+Actual direct import identifies missing xmlrpc, wheel.pyc present, lab target empty. Entware python3-xml candidate confirmed in public feed, related OpenWrt package includes xmlrpc. Scoped repair gated on direct import, then persistent wheelhouse and offline install prepared. [Evidence](L01_PIP_XMLRPC_REPAIR.md). No new successful tests, auth/CI/original edits.
