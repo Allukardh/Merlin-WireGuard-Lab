@@ -69,3 +69,6 @@ Actual full operator output: exit255, libzstd wget8, post-run 79 packages (43 ne
 
 ## L01.5.4e — runtime infrastructure PASS (02/12/2026)
 Actual complete log confirms libzstd install_exit0, 80 packages and all 11 local runtime exit checks zero; 76.6M storage used. Public PyPI wheel availability verified, isolated wheel-only install and import plan prepared for missing modules. [Evidence](L01_ENTWARE_RUNTIME_PASS.md). No Core/login/provision/CI/original changes, synthetic 76/76 unchanged.
+
+## L01.5.4f — isolated wheel acquisition PASS, installation FAIL (02/12/2026)
+Actual log confirms ten wheels resolved/downloaded, installation exit2 due to pip installer ImportError from audit hook. Upstream 26.2.1 source reveals eager-import failure can be masked. Prepared direct import/package ownership/target diagnostic with no network or mutations. [Evidence](L01_PIP_INSTALL_FAILURE.md). No new synthetic or successful import checks, no Core/auth/CI/original changes.
