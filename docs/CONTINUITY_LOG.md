@@ -84,3 +84,6 @@ Actual log decimal configured, direct pip installer import PASS, 8/12 probes PAS
 
 ## L01.5.4j — isolated wheel installation PASS (02/12/2026)
 Actual RDM log: asyncio configured, ten wheels retained/installed offline, exit0 and aiohttp/gnupg imports exit0, target15.2M/wheelhouse3.0M. All five Core direct deps import evidence across rounds. Next pinned official Core wheel build and offline import-only gate; no auth or original changes. [Evidence and command](L01_CORE_WHEEL_GATE.md). No new synthetic tests, Actions zero.
+
+## L01.5.5 — native official Core build/import PASS (02/12/2026)
+Actual complete RDM log confirms setuptools backend, pinned official Core 0.7.4 wheel build and offline install, import exit0, seven plugin entry points. Operator asks root pip warning, explained isolated targets mitigate conflicts, warning suppression optional only. [Evidence](L01_CORE_NATIVE_PASS.md). No session/auth/catalogue/provisioning, original edits or Actions; prior synthetic 76/76 unchanged.
