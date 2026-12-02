@@ -75,3 +75,6 @@ Actual log confirms ten wheels resolved/downloaded, installation exit2 due to pi
 
 ## L01.5.4g — root cause confirmed (02/12/2026)
 Actual direct import identifies missing xmlrpc, wheel.pyc present, lab target empty. Entware python3-xml candidate confirmed in public feed, related OpenWrt package includes xmlrpc. Scoped repair gated on direct import, then persistent wheelhouse and offline install prepared. [Evidence](L01_PIP_XMLRPC_REPAIR.md). No new successful tests, auth/CI/original edits.
+
+## L01.5.4h — XML installed; decimal dependency missing (02/12/2026)
+Actual attachment confirms XML configured, direct import reaches xmlrpc/client.py and fails missing decimal; conditional stop prevents redundant wheel downloads. Entware decimal candidate verified, broader independent imports plus conditional retained wheelhouse prepared. [Evidence](L01_PIP_DECIMAL_REPAIR.md). No new passing import checks, no Core/auth/CI/original edits.
