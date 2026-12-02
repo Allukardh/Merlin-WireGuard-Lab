@@ -42,3 +42,6 @@ Pinned Linux core confirms JSON/binary cache split, explicit expirations, non-at
 
 ## L01.5.2 — native feasibility (02/12/2026)
 Pinned official core Python/Rust packaging and facade dependencies reviewed; full desktop stack not suitable as default router controller. Narrow session reuse/standalone adapter hypotheses remain unverified; historical native inventory reviewed without router action. Lower-level source candidate 404/search rejected; no package install/build or new tests. Next existing official client cache metadata and independent offline L02.1. [Study](L01_NATIVE_FEASIBILITY.md). No Actions/original edits.
+
+## L01.5.3 — operator confirms signed-in Proton app (02/12/2026)
+Operator proposes local credential file; record protected local authentication/session/refresh hypothesis, not plaintext default or consent to disclose credentials. Windows storage path and protobuf runtime model verified at pinned source; first local metadata-only observation prepared, no cache contents read. [Evidence](L01_WINDOWS_CACHE.md). No new tests, account/router/original changes or CI.
