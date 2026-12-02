@@ -66,3 +66,6 @@ Actual RDM output confirms index update and six-package python3-light --noaction
 
 ## L01.5.4d — partial dependency installation (02/12/2026)
 Actual full operator output: exit255, libzstd wget8, post-run 79 packages (43 new, all 36 old names retained). Eight explicit requested candidates present, not runtime validated. Single-package recovery plus conditional offline smoke test prepared. [Evidence](L01_ENTWARE_PARTIAL_INSTALL.md). No Proton Core/auth/CI/original edits, no new synthetic tests.
+
+## L01.5.4e — runtime infrastructure PASS (02/12/2026)
+Actual complete log confirms libzstd install_exit0, 80 packages and all 11 local runtime exit checks zero; 76.6M storage used. Public PyPI wheel availability verified, isolated wheel-only install and import plan prepared for missing modules. [Evidence](L01_ENTWARE_RUNTIME_PASS.md). No Core/login/provision/CI/original changes, synthetic 76/76 unchanged.
