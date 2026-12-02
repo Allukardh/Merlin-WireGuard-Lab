@@ -20,3 +20,6 @@ L06 viabilidade: medir custo CPU/RSS/tempo/tráfego, auth/API manutenção, ganh
 |WGC5|Streaming|BR#130|1|off|off|
 
 Conferir opções exatas em estudo original; VPN Accelerator conforme perfis configurados. WGC1 P2P candidato nacional 130/134/138 mesmo ingresso, não backup geográfico. WGC2/4 devem considerar diversidade. Métricas por finalidade: gaming actual endpoint, UDP RTT/jitter/loss/session; streaming startup/rebuffer/throughput e CDN, não ping; P2P encaminhamento de porta/lease/alcance/anúncio e estabilidade; general privacidade/DNS/compatibilidade. Cache por ingresso para medidas WAN e por identidade lógica/path/família/destino/classe para medidas internas; sem DPI ou split por fluxo. Eligibility primeiro, score depois. Sem fixar fornecedores adicionais. Túnel auxiliar é hipótese, não disponível no router por pressuposição.
+
+## L01 disposition (02/12/2026)
+[Provider support answer and bounded route](L01_PROVIDER_DISPOSITION.md). L01 closed with limitation: live independent acquisition unverified/unsupported; do not implement custom authenticated acquisition or dynamic provisioning now. L02 offline research proceeds using official manual configuration control arm as provisional hypothesis. Any physical test/provisioning requires separate operator approval; no autonomous new-server discovery promised.
