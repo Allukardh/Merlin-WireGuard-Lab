@@ -15,3 +15,6 @@ Reopened actual user attachment in container (1,564,859 bytes); Python structura
  
 ## Next action
 L01.5.4: independently inspect feasibility of narrow core dependencies on Entware aarch64-3.10, including public package availability, GnuPG, TLS CA and native ABI; do not install or authenticate. Prepare a no-network mock session lifecycle plan and compare with native Go architecture; investigate documented lower-level component use and provider boundaries before actual account request. In parallel L02 offline can advance. Ask operator for app version only if useful for exact Windows cache decoder; existing artifact already confirms structural interpretation, no reupload. If cache validation no longer informs native adapter, keep Windows parser as corroboration rather than create permanent desktop dependency. Next fresh login requires scoped approval including possible certificate creation; no need to re-ask general account willingness. No original changes, no CI.
+
+## Subsequent operator decision (02/12/2026)
+Local JSON session storage is accepted for the prototype without extra encryption; see [L01.5.4](L01_ENTWARE_CORE.md). Prior nonapproval superseded for lab scope. No secret publication or unnecessary password storage.

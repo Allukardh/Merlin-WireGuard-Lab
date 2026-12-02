@@ -51,3 +51,6 @@ Operator clarifies Proton VPN Plus, not Unlimited; local credentials file is opt
 
 ## L01.5.3b — independent core and wire contract (02/12/2026)
 Located official python-proton-core stable 9bd4662ddde2d439e4e8c900f0431e23958bd512 v0.7.4; narrow dependencies and auth/session lifecycle, JSON fallback not encrypted. Windows protobuf-net exact pin confirms sequential field registration; repeated structural parse of actual attachment matches prior aggregates after correcting scratch tag16 to tag17. Installed schema/runtime round-trip and native feasibility still open. [Evidence](L01_CORE_AUTH_AND_WIRE_SCHEMA.md). No new synthetic tests, no secrets, no auth/provision/router/original changes, no CI.
+
+## L01.5.4 — JSON prototype decision and Entware preflight (02/12/2026)
+Operator accepts local JSON without additional encryption at lab stage; keep minimal permissions/no secrets in Git/logs. Public Entware feed confirms most direct dependencies, aiohttp/python-gnupg names absent from index search. 13 pure mock lifecycle assertions passed V8; no real auth or code deployment. Targeted physical read-only preflight prepared. [Evidence](L01_ENTWARE_CORE.md). No Actions/original changes.
