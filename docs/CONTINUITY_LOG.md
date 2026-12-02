@@ -57,3 +57,6 @@ Operator accepts local JSON without additional encryption at lab stage; keep min
 
 ## L01.5.4a — physical preflight (02/12/2026)
 Actual operator output confirms aarch64, 3.4G available, no /opt/bin/python3, eight candidate packages available and not-installed. aiohttp/gnupg exact package queries empty. No import or TLS probe executed. Prepared opkg --noaction dependency simulation, no index update/install. [Evidence](L01_ENTWARE_PREFLIGHT.md). No new tests/CI/original changes.
+
+## L01.5.4b — failed dependency simulation (02/12/2026)
+Operator reports delay; actual log confirms --noaction downloads, python3-light download wget8 and subsequent integrity mismatch, exit255. 36-package pre-run base only; not a complete closure. Narrow recovery index refresh + targeted simulation, no force or actual install. [Evidence](L01_ENTWARE_SIMULATION_FAILURE.md). No new tests/CI/original changes.
