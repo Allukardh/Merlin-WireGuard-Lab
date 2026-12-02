@@ -24,3 +24,6 @@ Reference snapshot (not live state):
 
 ## Scope and remaining unknowns
 Without live catalogue there is no automatic detection of newly added servers/changed labels or provider load; local path quality measurements can still drive selection among verified prepared identities, subject to testing. No inference of absence/retirement from incomplete manual inventory. Provider session limits, renewal semantics, actual egress, auxiliary interface support, local/transport continuity remain open. Manual bank is a candidate control arm, not a production choice.
+
+## Subsequent operator clarification
+See [L01.5 autonomy route](L01_AUTONOMY_ROUTE.md): manual bank remains an experimental control and contingency only. Acquisition research reopened; the support response and its limitations remain unchanged.

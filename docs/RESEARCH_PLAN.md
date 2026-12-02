@@ -23,3 +23,6 @@ Conferir opções exatas em estudo original; VPN Accelerator conforme perfis con
 
 ## L01 disposition (02/12/2026)
 [Provider support answer and bounded route](L01_PROVIDER_DISPOSITION.md). L01 closed with limitation: live independent acquisition unverified/unsupported; do not implement custom authenticated acquisition or dynamic provisioning now. L02 offline research proceeds using official manual configuration control arm as provisional hypothesis. Any physical test/provisioning requires separate operator approval; no autonomous new-server discovery promised.
+
+## Strategic priority correction (02/12/2026)
+[Autonomy route](L01_AUTONOMY_ROUTE.md) supersedes any inference that manual bank is primary architecture. Full automatic discovery, refresh, selection and investigation of provisioning remain goals. Operator willing to authenticate locally; no repeated permission question for willingness. Official client route investigated first; custom API compatibility not proved. Physical/account effects remain separately scoped.
