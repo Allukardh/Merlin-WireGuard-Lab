@@ -45,3 +45,6 @@ Pinned official core Python/Rust packaging and facade dependencies reviewed; ful
 
 ## L01.5.3 — operator confirms signed-in Proton app (02/12/2026)
 Operator proposes local credential file; record protected local authentication/session/refresh hypothesis, not plaintext default or consent to disclose credentials. Windows storage path and protobuf runtime model verified at pinned source; first local metadata-only observation prepared, no cache contents read. [Evidence](L01_WINDOWS_CACHE.md). No new tests, account/router/original changes or CI.
+
+## L01.5.3a — real Windows cache and account correction (02/12/2026)
+Operator clarifies Proton VPN Plus, not Unlimited; local credentials file is optional minimal-dependency idea, not mandate. Metadata confirms one 1,564,859-byte catalogue, actual upload size matches. Python structural parse full file and nested messages, provisional declaration-order model maps 2823 logicals/149 countries, 12 direct BR/5 ingress, 10 BR Secure Core; direct names match historical. Installed version/tag contract and freshness remain unverified. No raw cache/user-linked filename/account fields committed. [Evidence](L01_WINDOWS_CACHE_OBSERVATION.md). No new synthetic tests, no Actions, no account/router/original changes.
