@@ -81,3 +81,6 @@ Actual attachment confirms XML configured, direct import reaches xmlrpc/client.p
 
 ## L01.5.4i — decimal repair PASS; optional import probes separated (02/12/2026)
 Actual log decimal configured, direct pip installer import PASS, 8/12 probes PASS, missing asyncio/multiprocessing/sqlite3/lzma; guard prevented downloads. All four in feed, only asyncio evidenced necessary now; targeted repair + retained offline wheel install prepared. [Evidence](L01_ASYNCIO_REPAIR.md). No new synthetic tests, Core/auth/CI/original edits.
+
+## L01.5.4j — isolated wheel installation PASS (02/12/2026)
+Actual RDM log: asyncio configured, ten wheels retained/installed offline, exit0 and aiohttp/gnupg imports exit0, target15.2M/wheelhouse3.0M. All five Core direct deps import evidence across rounds. Next pinned official Core wheel build and offline import-only gate; no auth or original changes. [Evidence and command](L01_CORE_WHEEL_GATE.md). No new synthetic tests, Actions zero.
