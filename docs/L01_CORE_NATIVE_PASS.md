@@ -6,3 +6,5 @@ Operator asks about recurring pip root warning. Actual warning is generic warnin
 
 ## Next
 L01.5.6: verify no-network plugin loading and isolated JSON session storage lifecycle using dummy data, inspect actual library behavior before executing; confirm path ownership, no existing real session read, no credential input, no new authentication. User accepts local JSON without extra encryption at lab stage; Plus account. Standalone core support for intended API use remains unproven, do not bypass provider restrictions. Actual login and catalogue access require separately scoped experiment. No original edits or Actions. Prior synthetic 76/76 unchanged; native build/import success distinct evidence.
+
+Operator follow-up: leave pip root warnings visible; do not suppress. See L01_CORE_OFFLINE_GATE.md.

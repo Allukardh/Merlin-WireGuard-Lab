@@ -87,3 +87,6 @@ Actual RDM log: asyncio configured, ten wheels retained/installed offline, exit0
 
 ## L01.5.5 — native official Core build/import PASS (02/12/2026)
 Actual complete RDM log confirms setuptools backend, pinned official Core 0.7.4 wheel build and offline install, import exit0, seven plugin entry points. Operator asks root pip warning, explained isolated targets mitigate conflicts, warning suppression optional only. [Evidence](L01_CORE_NATIVE_PASS.md). No session/auth/catalogue/provisioning, original edits or Actions; prior synthetic 76/76 unchanged.
+
+## L01.5.6 — offline functional gate prepared (02/12/2026)
+Operator requests warnings remain visible. Reviewed pinned root environment paths, explicit JSON backend, loader, blank Session and SSO advisory locks. Prepared offline temporary dummy JSON, plugin import and lock tests; no SSO instance or real auth. [Evidence and command](L01_CORE_OFFLINE_GATE.md). No new test results, original changes or Actions.
