@@ -36,3 +36,6 @@ Operator supplied response from Proton support agent Stan: scenario unsupported;
 
 ## L01.5 — operator corrects strategic priority (02/12/2026)
 Operator reaffirms autonomous Nexus and willingness to use own Proton account for discovery. Manual bank only control/fallback, not main destination. Reopen acquisition research without invalidating unsupported response or assuming arbitrary API permission. Terms rechecked, official CLI pinned; countries/cities list uses authenticated updated catalogue, servers command only dashboard link. Official client cache/lifecycle is next research route. No login, credentials, provisioning, physical changes or CI; 49/49 prior tests unchanged. [Decision](L01_AUTONOMY_ROUTE.md).
+
+## L01.5.1 — cache and login effects (02/12/2026)
+Pinned Linux core confirms JSON/binary cache split, explicit expirations, non-atomic separate files, combined v2 status. New official login fetches certificate, distinct from catalogue read; no login executed. Metadata-only aggregate 14/14 synthetic tests in V8, Node CLI untested. Existing signed-in cache preferable for first live evidence; if none, isolated fresh login needs explicit scope for certificate effect. [Evidence](L01_LINUX_CACHE.md). No original changes, no CI.
