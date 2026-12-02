@@ -1,0 +1,29 @@
+# L01.5.2 — feasibility on ASUS and component boundary (02/12/2026)
+
+Autonomous discovery and use of own account remain operator requirements. No manual-only architecture, no unsupported headless deployment, no bypass. No installation, compile, credentials, provider request or router action.
+
+## Verified dependency evidence
+Pinned Linux core b8550de39ffb75cc403b625365972912440f5657:
+- [setup.py](https://github.com/ProtonVPN/python-proton-vpn-api-core/blob/b8550de39ffb75cc403b625365972912440f5657/setup.py): Python >=3.9, proton-core, cryptography, PyNaCl, FIDO2, distro, sentry-sdk, packaging, dbus-fast, pygobject, pycairo, jinja2; platform.abi3.so native extension. License GPLv3. Package includes connection, kill switch, networkmanager backends.
+- [debian/control](https://github.com/ProtonVPN/python-proton-vpn-api-core/blob/b8550de39ffb75cc403b625365972912440f5657/debian/control): python3-proton-core >=0.5.0, systemd, NetworkManager, OpenVPN integration, GI/NM; build deps libnftnl and libmnl. Not proof every dependency needed for catalog only.
+- [README](https://github.com/ProtonVPN/python-proton-vpn-api-core/blob/b8550de39ffb75cc403b625365972912440f5657/README.md): official builds distro packages; internal development package registry; PyGObject needs system libraries; Rust build uses protun submodule. Do not request registry credentials or assume public pip availability.
+- [Cargo.toml](https://github.com/ProtonVPN/python-proton-vpn-api-core/blob/b8550de39ffb75cc403b625365972912440f5657/Cargo.toml): platform 6.2.0; default python+essentials; core binary-status/serde; separate kill_switch, protun, local_agent and telemetry features. Smaller build conceivable but not compiled, native dependency closure unverified; disabling features does not guarantee Python API works. Rust registry dependency proton-vpn-binary-status version 3; license caution from L01.3.
+- [API facade](https://github.com/ProtonVPN/python-proton-vpn-api-core/blob/b8550de39ffb75cc403b625365972912440f5657/proton/vpn/core/api.py): imports platform local agent and telemetry; constructor registers NetworkManager backends by default. Avoid entire facade on Merlin even just for listing, until proven side-effect free. [VPNSession](https://github.com/ProtonVPN/python-proton-vpn-api-core/blob/b8550de39ffb75cc403b625365972912440f5657/proton/vpn/session/session.py) extends lower-level proton.session and has fetcher, account, VPN secrets, feature flags; narrower than facade but still not a standalone catalog-only package. First login fetches certificate as documented L01.5.1. 
+- Attempt to locate lower-level core via ProtonMail/proton-python-client returned 404; repository search endpoint rejected by connector. No verified source pin for standalone proton-core; do not invent dependency or claim unavailable globally.
+
+## Actual historical device evidence
+[Nexus inventory at immutable pin](https://github.com/Allukardh/Merlin-Nexus/blob/02c005331ed586976f93985a2be953cebba6c158/docs/MERLIN_NATIVE_TOOLS.md): RT-AX88U Pro, Merlin 3006.102.9_0, aarch64 Linux 4.19.183 previously observed; Entware aarch64-3.10, libc 2.27-12, 3.4G free /opt at prior observation, successful diagnostic install 36 packages. Python is reported by operator in earlier context but not confirmed by this particular historical package list. No assumption current version/availability, native shared library ABI, glibc baseline for wheels, systemd/NetworkManager or D-Bus availability. Prior missing /proc/self/ns/net; no new namespace dependency. No new device inventory requested yet.
+ 
+## Route comparison (research only)
+| Route | Benefit | Limitation / decision |
+|---|---|---|
+| Full official Linux CLI/core on ASUS | official session handling | desktop dependencies, unsupported headless, ownership conflict; not selected |
+| Narrow official session components | reuse authentication and refresh logic | package/source availability, license and native ABI not established; inspect lower-level dependency and documented use before build |
+| Minimal standalone provider adapter | no desktop dependencies, align static Go precedent | authentication lifecycle, provider compatibility and permission, security, refresh/revocation unverified; no custom API implementation now |
+| Official client on isolated Linux/Windows desktop | immediate research control for real metadata | no permanent machine dependency; normal fresh login can fetch certificate; operator scope |
+| Offline manual bank | control for switching | not autonomy target |
+
+Keep provider acquisition adapter separate from Merlin control/route/firewall ownership. Separate read-only metadata, credential lifecycle and provisioning write interfaces. No mandatory Entware runtime dependency selected. Do not port full client merely because ARM64 exists. Compare actual memory/storage, TLS trust, session expiry, supported dependencies, failure recovery before product decision.
+
+## Next action
+L01.5.3: first real cache evidence via an already signed-in official desktop if available; ask environment only, not account willingness. If Windows only, inspect protobuf model/version and safe local reader before requesting cache. If no existing client, explicitly scope ordinary official login in isolated supported desktop, including certificate initialization; no need to connect. In parallel offline L02.1 lifecycle/identity research can advance; no need to block it on entire native adapter. Investigate actual lower-level proton-core public source through official references, not private registry access. No need to inventory router again until a concrete dependency candidate exists. No actual package/build test, no newly executed fixture tests. 63/63 earlier synthetic assertions; 400/400 fixture load matches with one status discrepancy. Actions zero. Original projects untouched.

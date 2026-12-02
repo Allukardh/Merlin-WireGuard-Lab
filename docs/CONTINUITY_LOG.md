@@ -39,3 +39,6 @@ Operator reaffirms autonomous Nexus and willingness to use own Proton account fo
 
 ## L01.5.1 — cache and login effects (02/12/2026)
 Pinned Linux core confirms JSON/binary cache split, explicit expirations, non-atomic separate files, combined v2 status. New official login fetches certificate, distinct from catalogue read; no login executed. Metadata-only aggregate 14/14 synthetic tests in V8, Node CLI untested. Existing signed-in cache preferable for first live evidence; if none, isolated fresh login needs explicit scope for certificate effect. [Evidence](L01_LINUX_CACHE.md). No original changes, no CI.
+
+## L01.5.2 — native feasibility (02/12/2026)
+Pinned official core Python/Rust packaging and facade dependencies reviewed; full desktop stack not suitable as default router controller. Narrow session reuse/standalone adapter hypotheses remain unverified; historical native inventory reviewed without router action. Lower-level source candidate 404/search rejected; no package install/build or new tests. Next existing official client cache metadata and independent offline L02.1. [Study](L01_NATIVE_FEASIBILITY.md). No Actions/original edits.
