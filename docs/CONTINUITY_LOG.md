@@ -63,3 +63,6 @@ Operator reports delay; actual log confirms --noaction downloads, python3-light 
 
 ## L01.5.4c — targeted recovery PASS (02/12/2026)
 Actual RDM output confirms index update and six-package python3-light --noaction simulation exit0. Operator suspects WAN congestion and asks continue without diagnosing. Cause unknown. Skip full simulation repetition; scoped actual eight-package install prepared with post-run inventory, remaining closure risk noted. [Evidence](L01_ENTWARE_RECOVERY.md). No new synthetic tests, Actions or original changes.
+
+## L01.5.4d — partial dependency installation (02/12/2026)
+Actual full operator output: exit255, libzstd wget8, post-run 79 packages (43 new, all 36 old names retained). Eight explicit requested candidates present, not runtime validated. Single-package recovery plus conditional offline smoke test prepared. [Evidence](L01_ENTWARE_PARTIAL_INSTALL.md). No Proton Core/auth/CI/original edits, no new synthetic tests.
