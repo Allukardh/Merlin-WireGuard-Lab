@@ -78,3 +78,6 @@ Actual direct import identifies missing xmlrpc, wheel.pyc present, lab target em
 
 ## L01.5.4h — XML installed; decimal dependency missing (02/12/2026)
 Actual attachment confirms XML configured, direct import reaches xmlrpc/client.py and fails missing decimal; conditional stop prevents redundant wheel downloads. Entware decimal candidate verified, broader independent imports plus conditional retained wheelhouse prepared. [Evidence](L01_PIP_DECIMAL_REPAIR.md). No new passing import checks, no Core/auth/CI/original edits.
+
+## L01.5.4i — decimal repair PASS; optional import probes separated (02/12/2026)
+Actual log decimal configured, direct pip installer import PASS, 8/12 probes PASS, missing asyncio/multiprocessing/sqlite3/lzma; guard prevented downloads. All four in feed, only asyncio evidenced necessary now; targeted repair + retained offline wheel install prepared. [Evidence](L01_ASYNCIO_REPAIR.md). No new synthetic tests, Core/auth/CI/original edits.
