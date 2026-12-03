@@ -174,3 +174,6 @@ New Vivaldi OAuth precedent qualified, CLI stable source and GPA session types/r
 
 ## L01.5.21 — browser catalogue and Go pre-auth boundary
 Official extension pinned and cache/status matching audited; HTTPS proxy, not WG, guest limited to free. GPA HV helper inspected; initial AuthInfo challenge not handled by helper. Operator confirmed Go priority when legitimate complete workflow available, all five dispositions still required. [Evidence](L01_BROWSER_GUEST_GO_BOUNDARY.md). No new tests or account actions. Next L01.5.22 consolidate, no originals/CI.
+
+## L01.5.22 — five-route disposition and joint gate
+Official account-specific subset policy, public status API documentation and commercial integrations reviewed. Public JSON live retrieval unavailable; no full independent acquisition route established. Five routes assessed, correlated dependencies retained, Go preferred for legitimate live test when feasible. [Disposition](L01_FIVE_ROUTE_DISPOSITION.md). No new tests, no real login, no Actions/original modifications. L01 strategic decision pending; L02–L06 suspended.
