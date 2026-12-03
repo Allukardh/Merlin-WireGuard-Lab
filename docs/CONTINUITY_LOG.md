@@ -201,3 +201,6 @@ Secondary 5002 InvalidApp classification, official Windows app-version format an
 
 ## L01.5.26 — own app-version syntax corrected
 Operator approved narrow correction; two source lines only (own truthful identifier normalized and fresh local directory), previous attempt preserved. [Evidence](L01_GPA_APP_IDENTITY.md). Offline build gate pending, no provider request, new tests, originals or CI.
+
+## L01.5.26b — truthful identifier correction physical observation
+Actual complete 1026-byte log: hash PASS, Stage1 HTTP400/code2064, exit1, END. Distinct rejection, no SRP/2FA/session. Community reports implicate product/identity validation, not authoritative. [Evidence](L01_GPA_APP_IDENTITY.md). No further auth retry; L01.5.27 held. No originals/CI.
