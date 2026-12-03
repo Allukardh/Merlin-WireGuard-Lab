@@ -156,3 +156,6 @@ Actual mounted attachment read in full, go.exe not on PATH, storage true, one ca
 
 ## L01.5.17b — portable Go PASS and package compile gate
 Actual mounted 1404-byte output: SHA256 PASS, Go1.26.11 windows/amd64, cache same size changed mtime (not provider freshness). Prepared isolated pinned compile-only package experiment for Windows and Linux ARM64, no auth or executable deployment; await operator result. [Evidence](L01_GO_BUILD_GATE.md). No new synthetic tests, original changes or CI.
+
+## L01.5.17c — dependency replacement repair
+Actual full 6999-byte operator log: GPA and dependencies fetched, Windows compile failed missing Resty multipart symbols, ARM64/verify not reached. Full pinned go.mod confirms Proton fork replacement omitted by assistant. Prepared exact root-module replace with existing cache, compile-only rerun, no changes upstream. [Evidence](L01_GO_RESTY_REPAIR.md). No new test or auth, original changes or CI.
