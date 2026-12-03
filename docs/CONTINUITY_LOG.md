@@ -138,3 +138,6 @@ Verified public rendered catalogue aggregate counts, official TV QR/code sign-in
 
 ## L01.5.12 — self-directed authentication investigation
 Operator prefers no mandatory support inquiry. Current Python stable checked unchanged, Go official HV interface inspected, official Android TV device flow inspected, community approaches distinguished from verified contracts. Prepared offline installed-Core fixture diagnostic, no new tests claimed. [Audit](L01_CORE_AUTH_ALTERNATIVES.md). L01 only; no CI, router/account actions or original repo edits.
+
+## L01.5.12a — partial fixture result and resilience directive
+Actual full operator log: four PASS, typed HV exception raised but assertion failed; exit1. Source confirms assistant mock field error (Details.Methods required); corrected fixture pending physical rerun. Operator requires investigation of all five alternatives even after success, shared dependency analysis and documented disposition. [Evidence and repair](L01_CORE_HV_FIXTURE_REPAIR.md). No real authentication, new complete battery, original changes or CI.

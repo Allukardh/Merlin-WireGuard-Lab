@@ -26,7 +26,7 @@ class FixtureTransport:
         raise ProtonAPIError(422, {}, {
             "Code": 9001, "Error": "Offline fixture",
             "Details": {"HumanVerificationToken": "DUMMY-NOT-A-TOKEN",
-                        "HumanVerificationMethods": ["captcha"],
+                        "Methods": ["captcha"],
                         "WebUrl": "https://example.invalid/fixture"}
         })
 
@@ -37,7 +37,7 @@ async def main():
         await s.async_authenticate("dummy", "dummy")
     except ProtonAPIError as e:
         check("Direct auth preserves challenge", e.http_code == 422 and e.body_code == 9001)
-        check("Direct auth retains details", e.json_data["Details"]["HumanVerificationMethods"] == ["captcha"])
+        check("Direct auth retains details", e.json_data["Details"]["Methods"] == ["captcha"])
     else:
         raise RuntimeError("Missing challenge")
     check("No retry on auth challenge", calls == ["/auth/info"])
