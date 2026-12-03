@@ -192,3 +192,6 @@ Private browser success reported, no CAPTCHA; 2FA on. Prepared scoped first-logi
 
 ## L01.5.24c — real Go authentication binary BUILD PASS
 Complete 2175-byte actual log, module verify and pinned Linux ARM64 CGO0 build successful; hash/length and exact one-attempt physical gate in [admission protocol](L01_GO_LIVE_ADMISSION.md). No runtime/real login observed yet. No CI or originals.
+
+## L01.5.24d — real Go first observation rejected
+Actual full 951-byte mounted log, SHA256 PASS, Stage1 HTTP400/code5002, exit1, END. No SRP/2FA/local session save. [Evidence](L01_GO_LIVE_ADMISSION.md). App identity hypothesis unconfirmed; no retry or substitution. L01.5.25 held, no new tests, originals or CI.
