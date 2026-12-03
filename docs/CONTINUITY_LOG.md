@@ -102,3 +102,6 @@ Actual complete RDM log 20/20 checks, 7/7 entry points, blank Session, dummy JSO
 
 ## L01.5.7a — SSO unchanged-state lock defect reproduced (02/12/2026 BRT)
 Actual full mounted log 11/12 PASS, changed-state unlock PASS, unchanged-state unlock FAIL, exit1, temporary cleanup PASS. Prepared version-specific local subclass finally-closing per-account lock and clearing bookkeeping, regression probe 50 no-change cycles plus validation exception and recovery, no upstream installed changes. [Evidence and command](L01_SSO_LOCK_REPAIR.md). No new successful regression results, no auth/original edits/Actions.
+
+## L01.5.7b — physical SSO adapter regression PASS (02/12/2026 BRT)
+Actual complete log 18 PASS lines including 50/50 unchanged cycles, exception handling, recovery, fresh instance and cleanup, exit0. Serialized dummy proof only. Prepared offline GnuPG public-key/fingerprint and invalid-modulus rejection gate using pinned Core method. [Evidence and command](L01_CORE_CRYPTO_GATE.md). No real authentication, original edits or CI; synthetic 76/76 unchanged.
