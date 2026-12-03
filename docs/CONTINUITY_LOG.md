@@ -189,3 +189,6 @@ Operator confirmed 2FA restored. Pinned library default retries and separate 401
 
 ## L01.5.24b — operator authorizes one distinct Go attempt
 Private browser success reported, no CAPTCHA; 2FA on. Prepared scoped first-login source, offline compile gate pending. No test or real request yet, no originals/CI. [Protocol](L01_GO_LIVE_ADMISSION.md).
+
+## L01.5.24c — real Go authentication binary BUILD PASS
+Complete 2175-byte actual log, module verify and pinned Linux ARM64 CGO0 build successful; hash/length and exact one-attempt physical gate in [admission protocol](L01_GO_LIVE_ADMISSION.md). No runtime/real login observed yet. No CI or originals.

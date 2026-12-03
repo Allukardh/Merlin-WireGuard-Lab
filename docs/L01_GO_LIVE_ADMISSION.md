@@ -34,3 +34,24 @@ Operator reports 2FA reactivated and is ready for test. Do not ask to disable it
 
 ## L01.5.24b — bounded first Go attempt authorized by operator
 Operator reports fresh official private-browser login succeeded with account, password and 2FA only; no CAPTCHA. Reported observation, not independently inspected. Operator explicitly requests actual Go test now. This is a distinct normal first Go library attempt, not a retry loop or an attempt to overcome a challenge. Revise earlier admission to allow one observational first attempt; if challenge, denial, uncertainty or unexpected flow, stop. No evidence of complete independent verification path or VPN entitlement yet. Source experiments/l01/gpa-first-live-linux.go uses pinned GPA, its default Mail API host (not VPN scope), truthful Lab app version, default TLS/SRP proof checks, zero Resty retry and one-pass transport guard including no refresh/replay, hidden TTY input, no raw errors. Supports TOTP only if requested. Fresh private directory marks one attempt, own newly issued session saved locally 0600 if auth succeeds; no password storage. Potential server-side session even on partial failure; review through official account UI if needed. No VPN catalogue, certificate, WGC or provisioning. Source prepared, not compiled or run by assistant; first action compile offline using existing Windows module cache (no new dependency install), then return hash and size before transfer/execution. No claims of new tests. Keep 2FA on. If default Mail host or honest client identity rejected, stop, do not switch identity/host to get around rejection. L02–L06 suspended, no originals or Actions.
+
+## L01.5.24c — actual first-login binary build PASS; physical gate
+2026-12-03 BRT. Read complete mounted saida(6).md, 2175 bytes, ending ARM64 AUTH BUILD END. go mod verify all modules verified; binary metadata GPA v0.0.0-20261202100823-c1213d030749 h1:cuUsQpmhhIVg8zfrbIEMXbszW9Y2Tf/5BslXRblwekA=, GOOS linux, GOARCH arm64, CGO_ENABLED 0. Operator-reported SHA256 34af8b590a9080cb2e63e7a376f1a063758b8bdf6728d0d0dac68556afbb84a1, length 11464722 bytes. Binary not independently inspected; actual build successful, no runtime result for new executable and no additional offline assertions. Source pinned 47cceb6dde38803d1f1235e1f30633de476c948760ee106219cdd8deafcfeacc; previously tested GPA revision, not same executable as earlier fixture. Transfer from %LOCALAPPDATA%\Merlin-WireGuard-Lab\gpa-build-01\live-auth-01\gpa-auth-arm64 to /opt/merlin-wireguard-lab/gpa-auth-arm64 (file, not directory), no overwrite. Operator explicitly requested one normal real login; keep 2FA enabled. Run following in interactive SSH terminal, not piped/redirected. Enter account/password and TOTP only at hidden prompts; do not upload session.json or raw secret data. New local attempt directory only, no reset/retry on failure. Default Mail API host; no VPN access or refresh test yet. Possible remote session creation even on failure; inspect official account settings if needed. If challenge, stop; no alternative identity or retry. Exact command prepared, not executed by assistant:
+
+```sh
+(
+  p=/opt/merlin-wireguard-lab/gpa-auth-arm64
+  expected=34af8b590a9080cb2e63e7a376f1a063758b8bdf6728d0d0dac68556afbb84a1
+  [ -f "$p" ] && [ ! -L "$p" ] || { echo 'STOP: binary missing or symlink'; exit 1; }
+  [ ! -e /opt/merlin-wireguard-lab/go-auth-01 ] && [ ! -L /opt/merlin-wireguard-lab/go-auth-01 ] || { echo 'STOP: attempt directory already exists'; exit 1; }
+  actual=$(/bin/busybox sha256sum "$p") || exit 1
+  [ "${actual%% *}" = "$expected" ] || { echo 'STOP: SHA256 mismatch'; exit 1; }
+  echo 'SHA256: PASS'
+  /bin/busybox chmod 700 "$p" || exit 1
+  "$p"
+  rc=$?
+  printf 'process_exit=%s\n' "$rc"
+  exit "$rc"
+)
+```
+Await sanitized terminal output. No WGC/firewall/NVRAM changes, no original changes, no Actions.
