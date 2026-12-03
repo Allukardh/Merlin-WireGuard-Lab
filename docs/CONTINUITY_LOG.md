@@ -126,3 +126,6 @@ Complete listing both attempts contains five matching-size GnuPG files only, no 
 
 ## L01.5.9f — comparison concluded
 Actual complete log 4235 decoded characters, operator reports 2FA off; same 422/9001 exit1. No auth/save PASS. Hold scripted login, recommend restoring 2FA. [Official continuation](L01_AUTH_COMPARISON_RESULT.md). No new tests or original edits.
+
+## L01.5.10 / L02.1 — official auth boundary and transaction admission
+Public official sources rechecked; no supported headless auth flow identified, challenge hold retained. Manual bank control only. New contextual preflight fixture executed 19/19 in V8, cumulative 95/95 synthetic; no actual effects. [Evidence](L02_TRANSACTION_ADMISSION.md). Next L02.2 offline transaction/recovery design. No original edits or CI.
