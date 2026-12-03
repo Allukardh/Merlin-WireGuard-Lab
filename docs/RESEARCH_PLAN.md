@@ -35,3 +35,6 @@ Determinação do operador: investigar e dar disposição fundamentada a todas a
 
 ## Abrangência confirmada — 03/12/2026
 [Decisão vinculante](WORKING_AGREEMENT.md): catálogo dinâmico disponível à conta Plus, autonomia obrigatória, diversidade adequada; não enumeração global. Go prioritário se fluxo legítimo demonstrado. Validação de autorização, aquisição, atualização e renovação ainda pendente. L02–L06 suspensas.
+
+### L01 acquisition route disposition — 2026-12-03
+Python Core + interactive human verification: eliminated from active candidates under operator's stop criterion, reopen only with material new legitimate completion/authorization evidence. [L01.5.33 evidence](L01_PYTHON_CORE_DISPOSITION.md). Go official route next for focused final disposition; device code, QR and unauthenticated acquisition remain separately tracked. Rust/muon additional research parked until appropriate. No change to mandatory autonomy or L01 joint gate.

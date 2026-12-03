@@ -228,3 +228,6 @@ New official core pinned and public package listing verified; transport, tunnel 
 
 ## L01.5.32a — prior routes rechecked before Rust
 New WebClients issue and community Go library documentation reviewed; no supported independent verification/authorization path established. [Evidence](L01_PROTUN_MUON_RESEARCH.md). No live test or code; L01.5.33 offline only, no originals/CI.
+
+## L01.5.33 — Python Core active-candidate disposition
+Operator requested exhausting first route and eliminating if no demonstrated solution. Current official Core, VPN layer, relevant GTK login components and independent reports checked. Verification completion remains unimplemented in Core; no legitimate end-to-end path established. Python route eliminated from active candidates, reopen on material new evidence only. [Evidence](L01_PYTHON_CORE_DISPOSITION.md). No live auth, code, originals, CI or new assertion count. L01.5.34 Go final disposition next; Rust audit parked.
