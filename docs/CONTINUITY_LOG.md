@@ -231,3 +231,6 @@ New WebClients issue and community Go library documentation reviewed; no support
 
 ## L01.5.33 — Python Core active-candidate disposition
 Operator requested exhausting first route and eliminating if no demonstrated solution. Current official Core, VPN layer, relevant GTK login components and independent reports checked. Verification completion remains unimplemented in Core; no legitimate end-to-end path established. Python route eliminated from active candidates, reopen on material new evidence only. [Evidence](L01_PYTHON_CORE_DISPOSITION.md). No live auth, code, originals, CI or new assertion count. L01.5.34 Go final disposition next; Rust audit parked.
+
+## L01.5.34a — Go VPN-specific library reviewed
+Official go-vpn-lib source tree and manifest identify tunnel/Local Agent tools, no account enrollment module. [Evidence](L01_GPA_APP_IDENTITY.md). No new live auth, build, tests, originals or CI. L01.5.34b focused Go authorization review remains.
