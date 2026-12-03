@@ -159,3 +159,6 @@ Actual mounted 1404-byte output: SHA256 PASS, Go1.26.11 windows/amd64, cache sam
 
 ## L01.5.17c — dependency replacement repair
 Actual full 6999-byte operator log: GPA and dependencies fetched, Windows compile failed missing Resty multipart symbols, ARM64/verify not reached. Full pinned go.mod confirms Proton fork replacement omitted by assistant. Prepared exact root-module replace with existing cache, compile-only rerun, no changes upstream. [Evidence](L01_GO_RESTY_REPAIR.md). No new test or auth, original changes or CI.
+
+## L01.5.17c/18 — compile PASS, linked offline gate
+Actual complete 2321-byte log shows official Resty fork, both package builds CGO0 PASS, module integrity twice. Prepared linked Go fixture with injected transport and no real requests, Windows execution then ARM64 build/hash only. [Evidence](L01_GPA_OFFLINE_PROBE.md). No new runtime test yet, no original edits/CI.
