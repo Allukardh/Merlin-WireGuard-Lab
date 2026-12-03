@@ -219,3 +219,6 @@ New internet and pinned source review of router/Go/TypeScript/browser implementa
 
 ## L01.5.30 — official client cache and export boundary
 Pinned Windows cache source confirms revision-gated publication and distinct freshness semantics; internal cache only, not documented export. CLI headless limitation retained; new third-party browser-dependent catalogue lead excluded. [Evidence](L01_OFFICIAL_CACHE_BOUNDARY.md). No tests, auth, originals or CI; L01.5.31 material dependency pending.
+
+## L01.5.31 — recognized router integration precedents
+Official Vilfo/InvizBox evidence and product-partner integration contact identified; no public independent WG catalogue grant proven. [Evidence](L01_ROUTER_PARTNER_PRECEDENTS.md). No external contact, live tests, originals or CI. L01.5.32 pending new legitimate integration evidence.
