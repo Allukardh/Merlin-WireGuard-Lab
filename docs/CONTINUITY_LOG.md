@@ -129,3 +129,6 @@ Actual complete log 4235 decoded characters, operator reports 2FA off; same 422/
 
 ## L01.5.10 / L02.1 — official auth boundary and transaction admission
 Public official sources rechecked; no supported headless auth flow identified, challenge hold retained. Manual bank control only. New contextual preflight fixture executed 19/19 in V8, cumulative 95/95 synthetic; no actual effects. [Evidence](L02_TRANSACTION_ADMISSION.md). Next L02.2 offline transaction/recovery design. No original edits or CI.
+
+## Correção de prioridade — gate L01 obrigatório
+Operador determinou concluir L01 por completo antes de L02–L06: sem autonomia, o restante da arquitetura pode não existir. Corrigido cursor, plano, acordo permanente e bootstrap. L02.1 preservado como estudo suspenso; 95/95 histórico, 76/76 L01. Nenhum avanço técnico subsequente, nenhuma nova execução, nenhum efeito no roteador/conta, nenhum CI ou alteração nos projetos originais. Próxima investigação exclusiva L01.5.11. Não promover manual bank a arquitetura nem avançar unilateralmente se houver inviabilidade.
