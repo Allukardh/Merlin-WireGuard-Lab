@@ -168,3 +168,6 @@ Actual complete mounted 4641-byte log: Windows 5/5 offline mocked PASS, module v
 
 ## L01.5.19 — ASUS linked Go fixture PASS
 Actual full 882-byte log, corrected SFTP location, SHA256 PASS, Linux ARM64, all five mocked assertions PASS, exit0. [Physical evidence](L01_GPA_ARM64_GATE.md). No new build, real login, CI or original project modifications. L01.5.20 next; all five alternatives retained.
+
+## L01.5.20 — external authorization and CLI scope audit
+New Vivaldi OAuth precedent qualified, CLI stable source and GPA session types/refresh inspected. No independent VPN grant proven; no new live auth/tests. [Evidence](L01_EXTERNAL_AUTHORIZATION_CONTRACT.md). Next L01.5.21 browser extension/guest-mode scope audit; L01 only, no originals/CI.
