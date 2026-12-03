@@ -108,3 +108,6 @@ Actual complete log 18 PASS lines including 50/50 unchanged cycles, exception ha
 
 ## L01.5.8a — crypto PASS (02/12/2026 BRT)
 Actual full log 7/7 PASS, exit0; GnuPG bundled public key, fingerprint, invalid modulus rejected; no real login. Prepared operator-scoped direct official Core login with hidden local prompts, normal optional TOTP, new private JSON state only on complete auth, no denial workaround or VPN changes. [Evidence and command](L01_FIRST_AUTH_GATE.md). No new synthetic tests, no CI/original changes.
+
+## L01.5.9a — input error / local guard
+Operator reports first hidden input mistyped, second run STOP auth-lab already exists exit1. First result unavailable. Guarded archival command prepared only for known input error/interruption without local session artifact. [Recovery](L01_AUTH_INPUT_RECOVERY.md). No new tests, no verified auth, no original edits or Actions.
