@@ -210,3 +210,6 @@ Default and examples verified in pinned official source; conditional upstream pr
 
 ## L01.5.28 — genuine GPA development default V3 prepared
 Operator explicitly requested documented development initialization experiment. Removed custom appversion override, isolated go-auth-03, two lines; no other application identity or verification changes. [Evidence](L01_GPA_APP_IDENTITY.md). Build and physical gate pending; no provider call, tests, originals or CI.
+
+## L01.5.28b — actual GPA default V3 rejected
+Mounted terminal log read; hash PASS, Stage1 HTTP400/code2064, exit1. Same code as V2. No SRP/2FA/session. [Evidence](L01_GPA_APP_IDENTITY.md). No further identity trials; L01.5.29 held. No originals/CI.
