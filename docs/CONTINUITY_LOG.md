@@ -90,3 +90,6 @@ Actual complete RDM log confirms setuptools backend, pinned official Core 0.7.4 
 
 ## L01.5.6 — offline functional gate prepared (02/12/2026)
 Operator requests warnings remain visible. Reviewed pinned root environment paths, explicit JSON backend, loader, blank Session and SSO advisory locks. Prepared offline temporary dummy JSON, plugin import and lock tests; no SSO instance or real auth. [Evidence and command](L01_CORE_OFFLINE_GATE.md). No new test results, original changes or Actions.
+
+## L01.5.6a — offline probe blocked by unittest (02/12/2026 BRT)
+Actual log 3/7 entry points pass, four transport imports and Session construction fail missing unittest.mock; JSON loader passes but dummy persistence/locks not reached. Entware package python3-unittest verified, targeted repair and exact probe repeat. [Evidence](L01_CORE_UNITTEST_REPAIR.md). No CI or original changes, no auth, prior synthetic unchanged.
