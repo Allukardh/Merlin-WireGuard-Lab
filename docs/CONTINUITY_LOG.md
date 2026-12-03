@@ -144,3 +144,6 @@ Actual full operator log: four PASS, typed HV exception raised but assertion fai
 
 ## L01.5.12b–14 — corrected physical fixture PASS, public inventory and device authorization
 Actual full 3148-byte log 9/9 PASS, exit0, offline mock only. Public Gluetun full pinned JSON read/parsed 2066 records, nine Brazil WG; timestamp Nov1 and absent load/label/status/ID/tier/IPv6, auxiliary only. Official QR/manual code alternative presentations; no independent enrollment proved. [Evidence](L01_HV_PASS_AND_PUBLIC_INVENTORY.md). Next L01.5.15 Go feasibility and independent authorization audit. No real auth or original project changes, no CI. All five lines retained.
+
+## L01.5.15 — official Go/Bridge feasibility
+Read pinned official Bridge HV source/tests and GTK login files. Bridge implements verification for Mail; independent VPN authorization/scope unproven. Actual container Go1.23.2, current upstream requires1.26.1; offline module lookup disabled. No build or new tests claimed. [Evidence](L01_GO_BRIDGE_FEASIBILITY.md). All acquisition lines retained; next L01.5.16. No original project changes, no CI.
