@@ -243,3 +243,6 @@ Mounted terminal read: hash PASS, Stage1 HTTP200, Stage2 HTTP422/code9001, exit1
 
 ## L01.5.35 — official manual HV V5 preparation
 Bridge CLI and pinned GPA support actual user verification and explicit continuation. V5 prepared with bounded gate; [evidence](L01_GPA_APP_IDENTITY.md). No build, live test or CI; operator gate pending.
+
+## L01.5.35a — V5 actual account authentication PASS
+Operator terminal confirmed five requests, manual human verification, SRP and TOTP success, local JSON save, exit0. Private URL excluded from repository. [Evidence](L01_GPA_APP_IDENTITY.md). VPN scope and autonomy remain unproved; L01.5.36 next. No new live request, originals or CI.
