@@ -105,3 +105,6 @@ Actual full mounted log 11/12 PASS, changed-state unlock PASS, unchanged-state u
 
 ## L01.5.7b — physical SSO adapter regression PASS (02/12/2026 BRT)
 Actual complete log 18 PASS lines including 50/50 unchanged cycles, exception handling, recovery, fresh instance and cleanup, exit0. Serialized dummy proof only. Prepared offline GnuPG public-key/fingerprint and invalid-modulus rejection gate using pinned Core method. [Evidence and command](L01_CORE_CRYPTO_GATE.md). No real authentication, original edits or CI; synthetic 76/76 unchanged.
+
+## L01.5.8a — crypto PASS (02/12/2026 BRT)
+Actual full log 7/7 PASS, exit0; GnuPG bundled public key, fingerprint, invalid modulus rejected; no real login. Prepared operator-scoped direct official Core login with hidden local prompts, normal optional TOTP, new private JSON state only on complete auth, no denial workaround or VPN changes. [Evidence and command](L01_FIRST_AUTH_GATE.md). No new synthetic tests, no CI/original changes.
