@@ -258,3 +258,6 @@ Pinned official V1 endpoints, ID mapping and feature bits verified; new read-onl
 
 ## L01.5.37a / L01.5.38 — live independent loads PASS and refresh probe prepared
 Physical V1 inventory/status 2823 matched, explicit truncation, distinct peer/ingress counts and missing fields recorded. New bounded own-session refresh compiled ARM64, 4/4 offline fixture, one-shot marker and atomic persistence. [Evidence](L01_GO_LIVE_ADMISSION.md). Real refresh/recurrence pending; no provider action by assistant or CI.
+
+## L01.5.38a — physical refresh PASS
+Full log verified: live HTTP200/1000, both tokens changed, atomic session save/reload, post-refresh catalogue and independent loads PASS. [Evidence](L01_GO_LIVE_ADMISSION.md). F accepted, G delayed unattended read pending, catalogue truncation/role adequacy and remaining route dispositions retained. No repeat refresh, no originals or CI.
