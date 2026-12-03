@@ -195,3 +195,6 @@ Complete 2175-byte actual log, module verify and pinned Linux ARM64 CGO0 build s
 
 ## L01.5.24d — real Go first observation rejected
 Actual full 951-byte mounted log, SHA256 PASS, Stage1 HTTP400/code5002, exit1, END. No SRP/2FA/local session save. [Evidence](L01_GO_LIVE_ADMISSION.md). App identity hypothesis unconfirmed; no retry or substitution. L01.5.25 held, no new tests, originals or CI.
+
+## L01.5.25 — app identity diagnosis
+Secondary 5002 InvalidApp classification, official Windows app-version format and official Drive product-specific rules examined; actual Lab source differs in separator. Exact reason/independent VPN grant not proved. [Evidence](L01_GPA_APP_IDENTITY.md). No retry, code changes or tests. L01.5.26 held on materially new legitimate identity evidence; no originals/CI.
