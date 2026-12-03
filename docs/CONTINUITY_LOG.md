@@ -117,3 +117,6 @@ Actual complete 761-character attachment confirms Previous attempt preserved: PA
 
 ## L01.5.9c — provider human verification barrier (02/12/2026 BRT)
 Actual complete log HTTP422/body9001, generic ProtonAPIError, exit1. Pinned source explicitly identifies human verification. No 2FA prompt or auth/save success, exact trigger unknown. Hold standalone login, no bypass or retry, preserve evidence. [Finding](L01_AUTH_HUMAN_VERIFICATION.md). No new tests, original edits or CI.
+
+## L01.5.9d — local guards, no new provider experiment
+Operator reports enabling 2FA shortly before first login and disabling before latest attempt. Full mounted log (4953 bytes) contains STOP auth-lab already exists (exit1), followed by STOP archive already exists. No new login/provider request, no evidence of 2FA-disabled outcome; no session artifact detected by archival guard at time of inspection. No reason to delete or rename directories to repeat held authentication. Keep provider hold, recommend re-enable 2FA, official verification/support. No new tests or original changes.
