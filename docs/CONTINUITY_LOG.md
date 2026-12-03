@@ -216,3 +216,6 @@ Mounted terminal log read; hash PASS, Stage1 HTTP400/code2064, exit1. Same code 
 
 ## L01.5.29 — external project survey
 New internet and pinned source review of router/Go/TypeScript/browser implementations; author-reported live successes distinguished from accepted independent identity. [Evidence](L01_EXTERNAL_PROJECTS_20261203.md). No new live tests, installs, original changes or CI. L01.5.30 material authorization/interface evidence pending.
+
+## L01.5.30 — official client cache and export boundary
+Pinned Windows cache source confirms revision-gated publication and distinct freshness semantics; internal cache only, not documented export. CLI headless limitation retained; new third-party browser-dependent catalogue lead excluded. [Evidence](L01_OFFICIAL_CACHE_BOUNDARY.md). No tests, auth, originals or CI; L01.5.31 material dependency pending.
