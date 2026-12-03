@@ -186,3 +186,6 @@ Reconciled existing fixtures, official login/terms and new Bifrost documentation
 
 ## L01.5.24a — 2FA restored; GPA live preflight
 Operator confirmed 2FA restored. Pinned library default retries and separate 401 refresh path identified; Drive SDK precedent product-specific and excludes auth. No legitimate independent VPN enrollment established, no live executable or request. [Admission addendum](L01_GO_LIVE_ADMISSION.md). Gate held, no tests, originals or Actions.
+
+## L01.5.24b — operator authorizes one distinct Go attempt
+Private browser success reported, no CAPTCHA; 2FA on. Prepared scoped first-login source, offline compile gate pending. No test or real request yet, no originals/CI. [Protocol](L01_GO_LIVE_ADMISSION.md).
