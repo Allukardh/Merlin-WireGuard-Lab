@@ -141,3 +141,6 @@ Operator prefers no mandatory support inquiry. Current Python stable checked unc
 
 ## L01.5.12a — partial fixture result and resilience directive
 Actual full operator log: four PASS, typed HV exception raised but assertion failed; exit1. Source confirms assistant mock field error (Details.Methods required); corrected fixture pending physical rerun. Operator requires investigation of all five alternatives even after success, shared dependency analysis and documented disposition. [Evidence and repair](L01_CORE_HV_FIXTURE_REPAIR.md). No real authentication, new complete battery, original changes or CI.
+
+## L01.5.12b–14 — corrected physical fixture PASS, public inventory and device authorization
+Actual full 3148-byte log 9/9 PASS, exit0, offline mock only. Public Gluetun full pinned JSON read/parsed 2066 records, nine Brazil WG; timestamp Nov1 and absent load/label/status/ID/tier/IPv6, auxiliary only. Official QR/manual code alternative presentations; no independent enrollment proved. [Evidence](L01_HV_PASS_AND_PUBLIC_INVENTORY.md). Next L01.5.15 Go feasibility and independent authorization audit. No real auth or original project changes, no CI. All five lines retained.
