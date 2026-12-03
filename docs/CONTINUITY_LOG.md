@@ -213,3 +213,6 @@ Operator explicitly requested documented development initialization experiment. 
 
 ## L01.5.28b — actual GPA default V3 rejected
 Mounted terminal log read; hash PASS, Stage1 HTTP400/code2064, exit1. Same code as V2. No SRP/2FA/session. [Evidence](L01_GPA_APP_IDENTITY.md). No further identity trials; L01.5.29 held. No originals/CI.
+
+## L01.5.29 — external project survey
+New internet and pinned source review of router/Go/TypeScript/browser implementations; author-reported live successes distinguished from accepted independent identity. [Evidence](L01_EXTERNAL_PROJECTS_20261203.md). No new live tests, installs, original changes or CI. L01.5.30 material authorization/interface evidence pending.
