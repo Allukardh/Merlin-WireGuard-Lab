@@ -255,3 +255,6 @@ Actual log confirms A/B/E, C acquisition (2823 logicals, 149 countries), v1 load
 
 ## L01.5.37 — catalogue and independent status audit prepared/built
 Pinned official V1 endpoints, ID mapping and feature bits verified; new read-only stdlib probe. Local source blob exact match, amd64 offline 4/4, arm64 cross-build PASS, physical test pending. [Evidence](L01_GO_LIVE_ADMISSION.md). Companion digest manifest; no manual typing. No live access, refresh, originals or CI.
+
+## L01.5.37a / L01.5.38 — live independent loads PASS and refresh probe prepared
+Physical V1 inventory/status 2823 matched, explicit truncation, distinct peer/ingress counts and missing fields recorded. New bounded own-session refresh compiled ARM64, 4/4 offline fixture, one-shot marker and atomic persistence. [Evidence](L01_GO_LIVE_ADMISSION.md). Real refresh/recurrence pending; no provider action by assistant or CI.
