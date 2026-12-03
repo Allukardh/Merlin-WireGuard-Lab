@@ -264,3 +264,6 @@ Full log verified: live HTTP200/1000, both tokens changed, atomic session save/r
 
 ## L01.5.39a — recurrence diagnosis and regional scope
 Operator reports terminal silent after estimated interval; requested second SSH read-only date/process check; no result yet, no repeat acquisition. Regional selection proposal recorded in agreement/plan: Americas, South America study priority, empirical performance by role, no automatic country bonus, full received inventory retained. No new physical evidence, code, original changes or CI.
+
+## L01.5.39b — scheduled read failed at body, diagnostic prepared
+Delayed execution and HTTP200 headers observed, body read/size failure ambiguous; G remains pending. Separate diagnostic binary compiled ARM64, native fixture 6/6, no cap/timeout change. [Evidence](L01_GO_LIVE_ADMISSION.md). No live call, refresh, originals or CI.
