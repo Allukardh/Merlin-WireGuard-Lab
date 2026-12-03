@@ -198,3 +198,6 @@ Actual full 951-byte mounted log, SHA256 PASS, Stage1 HTTP400/code5002, exit1, E
 
 ## L01.5.25 — app identity diagnosis
 Secondary 5002 InvalidApp classification, official Windows app-version format and official Drive product-specific rules examined; actual Lab source differs in separator. Exact reason/independent VPN grant not proved. [Evidence](L01_GPA_APP_IDENTITY.md). No retry, code changes or tests. L01.5.26 held on materially new legitimate identity evidence; no originals/CI.
+
+## L01.5.26 — own app-version syntax corrected
+Operator approved narrow correction; two source lines only (own truthful identifier normalized and fresh local directory), previous attempt preserved. [Evidence](L01_GPA_APP_IDENTITY.md). Offline build gate pending, no provider request, new tests, originals or CI.
