@@ -171,3 +171,6 @@ Actual full 882-byte log, corrected SFTP location, SHA256 PASS, Linux ARM64, all
 
 ## L01.5.20 — external authorization and CLI scope audit
 New Vivaldi OAuth precedent qualified, CLI stable source and GPA session types/refresh inspected. No independent VPN grant proven; no new live auth/tests. [Evidence](L01_EXTERNAL_AUTHORIZATION_CONTRACT.md). Next L01.5.21 browser extension/guest-mode scope audit; L01 only, no originals/CI.
+
+## L01.5.21 — browser catalogue and Go pre-auth boundary
+Official extension pinned and cache/status matching audited; HTTPS proxy, not WG, guest limited to free. GPA HV helper inspected; initial AuthInfo challenge not handled by helper. Operator confirmed Go priority when legitimate complete workflow available, all five dispositions still required. [Evidence](L01_BROWSER_GUEST_GO_BOUNDARY.md). No new tests or account actions. Next L01.5.22 consolidate, no originals/CI.
