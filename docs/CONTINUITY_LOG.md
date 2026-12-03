@@ -222,3 +222,6 @@ Pinned Windows cache source confirms revision-gated publication and distinct fre
 
 ## L01.5.31 — recognized router integration precedents
 Official Vilfo/InvizBox evidence and product-partner integration contact identified; no public independent WG catalogue grant proven. [Evidence](L01_ROUTER_PARTNER_PRECEDENTS.md). No external contact, live tests, originals or CI. L01.5.32 pending new legitimate integration evidence.
+
+## L01.5.32 — official ProTUN and public Rust registry
+New official core pinned and public package listing verified; transport, tunnel control and account authorization distinguished. [Evidence](L01_PROTUN_MUON_RESEARCH.md). No crate download/build, new tests, live auth, original modifications or CI. L01.5.33 offline availability/interface audit next.
