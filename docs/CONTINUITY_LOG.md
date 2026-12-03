@@ -123,3 +123,6 @@ Operator reports enabling 2FA shortly before first login and disabling before la
 
 ## L01.5.9e — directory evidence and operator-requested comparison
 Complete listing both attempts contains five matching-size GnuPG files only, no session artifact. User reports 2FA setting changed before Lab vs earlier Windows official login; already disabled and requests single normal comparison. Guarded preservation of attempt-02, unchanged login once, stop any challenge/denial, no bypass. Causal attribution not established. [Evidence](L01_AUTH_COMPARISON.md). No new tests, original edits or CI.
+
+## L01.5.9f — comparison concluded
+Actual complete log 4235 decoded characters, operator reports 2FA off; same 422/9001 exit1. No auth/save PASS. Hold scripted login, recommend restoring 2FA. [Official continuation](L01_AUTH_COMPARISON_RESULT.md). No new tests or original edits.
