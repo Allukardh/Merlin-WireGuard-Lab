@@ -132,3 +132,6 @@ Public official sources rechecked; no supported headless auth flow identified, c
 
 ## Correção de prioridade — gate L01 obrigatório
 Operador determinou concluir L01 por completo antes de L02–L06: sem autonomia, o restante da arquitetura pode não existir. Corrigido cursor, plano, acordo permanente e bootstrap. L02.1 preservado como estudo suspenso; 95/95 histórico, 76/76 L01. Nenhum avanço técnico subsequente, nenhuma nova execução, nenhum efeito no roteador/conta, nenhum CI ou alteração nos projetos originais. Próxima investigação exclusiva L01.5.11. Não promover manual bank a arquitetura nem avançar unilateralmente se houver inviabilidade.
+
+## L01.5.11 — public source and device authorization audit
+Verified public rendered catalogue aggregate counts, official TV QR/code sign-in and official account QR sign-in, current roadmap, feedback thread with secondary support quote on public API removal. No independent supported auth interface identified. Focused technical support question drafted, not sent. [Audit](L01_PUBLIC_AUTHORIZATION_AUDIT.md). L01 exclusive gate retained; no new tests, actual login, router changes, other repo edits or CI.
