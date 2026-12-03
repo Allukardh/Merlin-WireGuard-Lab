@@ -180,3 +180,6 @@ Official account-specific subset policy, public status API documentation and com
 
 ## L01.5.22a — deliberação de abrangência confirmada
 Operador confirmou catálogo da própria conta Plus e autonomia obrigatória; concordou com proposta de priorizar Go sob condição de fluxo legítimo. [Acordo](WORKING_AGREEMENT.md). Não é aceite de viabilidade nem permissão de login negado. L01.5.23 próximo, sem novas execuções, CI ou alterações nos originais.
+
+## L01.5.23 — Go live admission protocol
+Reconciled existing fixtures, official login/terms and new Bifrost documentation (no live test per its own disclosure). Prepared seven distinct evidence gates and sanitized output contract. Admission not met: no legitimate independent enrollment compatible with prior challenge established. L01.5.24 held; [protocol](L01_GO_LIVE_ADMISSION.md). No new tests, live requests, original modifications or CI.
