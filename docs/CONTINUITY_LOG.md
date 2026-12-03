@@ -135,3 +135,6 @@ Operador determinou concluir L01 por completo antes de L02–L06: sem autonomia,
 
 ## L01.5.11 — public source and device authorization audit
 Verified public rendered catalogue aggregate counts, official TV QR/code sign-in and official account QR sign-in, current roadmap, feedback thread with secondary support quote on public API removal. No independent supported auth interface identified. Focused technical support question drafted, not sent. [Audit](L01_PUBLIC_AUTHORIZATION_AUDIT.md). L01 exclusive gate retained; no new tests, actual login, router changes, other repo edits or CI.
+
+## L01.5.12 — self-directed authentication investigation
+Operator prefers no mandatory support inquiry. Current Python stable checked unchanged, Go official HV interface inspected, official Android TV device flow inspected, community approaches distinguished from verified contracts. Prepared offline installed-Core fixture diagnostic, no new tests claimed. [Audit](L01_CORE_AUTH_ALTERNATIVES.md). L01 only; no CI, router/account actions or original repo edits.
