@@ -99,3 +99,6 @@ Actual full mounted log confirms python3-unittest 3.14.7-2 installed/configured,
 
 ## L01.5.6c — offline Core gate PASS (02/12/2026 BRT)
 Actual complete RDM log 20/20 checks, 7/7 entry points, blank Session, dummy JSON/0600/corruption and flock primitive PASS, exit0. Source review reveals potential unchanged-state SSO lock retention; prepared isolated bounded dummy observer probe. [Evidence and next command](L01_SSO_LOCK_GATE.md). No actual auth, no CI/original edits, prior 76/76 synthetic unchanged.
+
+## L01.5.7a — SSO unchanged-state lock defect reproduced (02/12/2026 BRT)
+Actual full mounted log 11/12 PASS, changed-state unlock PASS, unchanged-state unlock FAIL, exit1, temporary cleanup PASS. Prepared version-specific local subclass finally-closing per-account lock and clearing bookkeeping, regression probe 50 no-change cycles plus validation exception and recovery, no upstream installed changes. [Evidence and command](L01_SSO_LOCK_REPAIR.md). No new successful regression results, no auth/original edits/Actions.
