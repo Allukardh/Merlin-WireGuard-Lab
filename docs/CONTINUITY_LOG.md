@@ -204,3 +204,6 @@ Operator approved narrow correction; two source lines only (own truthful identif
 
 ## L01.5.26b — truthful identifier correction physical observation
 Actual complete 1026-byte log: hash PASS, Stage1 HTTP400/code2064, exit1, END. Distinct rejection, no SRP/2FA/session. Community reports implicate product/identity validation, not authoritative. [Evidence](L01_GPA_APP_IDENTITY.md). No further auth retry; L01.5.27 held. No originals/CI.
+
+## L01.5.27 — official GPA development identity audit
+Default and examples verified in pinned official source; conditional upstream proxy tests do not prove independent VPN permission. [Evidence](L01_GPA_APP_IDENTITY.md). No new tests, provider requests, code, originals or CI. L01.5.28 held.
