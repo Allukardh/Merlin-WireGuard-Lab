@@ -111,3 +111,6 @@ Actual full log 7/7 PASS, exit0; GnuPG bundled public key, fingerprint, invalid 
 
 ## L01.5.9a — input error / local guard
 Operator reports first hidden input mistyped, second run STOP auth-lab already exists exit1. First result unavailable. Guarded archival command prepared only for known input error/interruption without local session artifact. [Recovery](L01_AUTH_INPUT_RECOVERY.md). No new tests, no verified auth, no original edits or Actions.
+
+## L01.5.9b — guarded archival PASS
+Actual complete 761-character attachment confirms Previous attempt preserved: PASS and Fresh auth-lab available: PASS. No session artifact found by guard, old directory preserved, no deletion. Corrected-input single attempt pending; first provider outcome unknown. No new login or synthetic tests, original edits or CI.
