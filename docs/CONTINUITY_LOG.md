@@ -114,3 +114,6 @@ Operator reports first hidden input mistyped, second run STOP auth-lab already e
 
 ## L01.5.9b — guarded archival PASS
 Actual complete 761-character attachment confirms Previous attempt preserved: PASS and Fresh auth-lab available: PASS. No session artifact found by guard, old directory preserved, no deletion. Corrected-input single attempt pending; first provider outcome unknown. No new login or synthetic tests, original edits or CI.
+
+## L01.5.9c — provider human verification barrier (02/12/2026 BRT)
+Actual complete log HTTP422/body9001, generic ProtonAPIError, exit1. Pinned source explicitly identifies human verification. No 2FA prompt or auth/save success, exact trigger unknown. Hold standalone login, no bypass or retry, preserve evidence. [Finding](L01_AUTH_HUMAN_VERIFICATION.md). No new tests, original edits or CI.
