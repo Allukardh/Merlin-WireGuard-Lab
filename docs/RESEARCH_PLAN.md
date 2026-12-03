@@ -38,3 +38,6 @@ Determinação do operador: investigar e dar disposição fundamentada a todas a
 
 ### L01 acquisition route disposition — 2026-12-03
 Python Core + interactive human verification: eliminated from active candidates under operator's stop criterion, reopen only with material new legitimate completion/authorization evidence. [L01.5.33 evidence](L01_PYTHON_CORE_DISPOSITION.md). Go official route next for focused final disposition; device code, QR and unauthenticated acquisition remain separately tracked. Rust/muon additional research parked until appropriate. No change to mandatory autonomy or L01 joint gate.
+
+### L01 — adequação regional
+Avaliar catálogo recebido para as cinco funções WGC com recorte de seleção nas Américas e estudo prioritário da América do Sul, sem preferência automática pelo Brasil. Preservar inventário integral e distinguir país anunciado de localização física; [diretriz](WORKING_AGREEMENT.md). Não tratar histórico Surfshark como evidência Proton; nenhuma medição ou mudança de produção nesta rodada.

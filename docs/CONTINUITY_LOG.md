@@ -261,3 +261,6 @@ Physical V1 inventory/status 2823 matched, explicit truncation, distinct peer/in
 
 ## L01.5.38a — physical refresh PASS
 Full log verified: live HTTP200/1000, both tokens changed, atomic session save/reload, post-refresh catalogue and independent loads PASS. [Evidence](L01_GO_LIVE_ADMISSION.md). F accepted, G delayed unattended read pending, catalogue truncation/role adequacy and remaining route dispositions retained. No repeat refresh, no originals or CI.
+
+## L01.5.39a — recurrence diagnosis and regional scope
+Operator reports terminal silent after estimated interval; requested second SSH read-only date/process check; no result yet, no repeat acquisition. Regional selection proposal recorded in agreement/plan: Americas, South America study priority, empirical performance by role, no automatic country bonus, full received inventory retained. No new physical evidence, code, original changes or CI.
