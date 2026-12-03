@@ -177,3 +177,6 @@ Official extension pinned and cache/status matching audited; HTTPS proxy, not WG
 
 ## L01.5.22 — five-route disposition and joint gate
 Official account-specific subset policy, public status API documentation and commercial integrations reviewed. Public JSON live retrieval unavailable; no full independent acquisition route established. Five routes assessed, correlated dependencies retained, Go preferred for legitimate live test when feasible. [Disposition](L01_FIVE_ROUTE_DISPOSITION.md). No new tests, no real login, no Actions/original modifications. L01 strategic decision pending; L02–L06 suspended.
+
+## L01.5.22a — deliberação de abrangência confirmada
+Operador confirmou catálogo da própria conta Plus e autonomia obrigatória; concordou com proposta de priorizar Go sob condição de fluxo legítimo. [Acordo](WORKING_AGREEMENT.md). Não é aceite de viabilidade nem permissão de login negado. L01.5.23 próximo, sem novas execuções, CI ou alterações nos originais.
