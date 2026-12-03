@@ -252,3 +252,6 @@ Source-supported account/catalogue reads with V5 session, exact original origin,
 
 ## L01.5.36a — live VPN access/catalogue and session reuse PASS
 Actual log confirms A/B/E, C acquisition (2823 logicals, 149 countries), v1 load validity; completeness/revision, refresh and recurrence still pending. [Evidence](L01_GO_LIVE_ADMISSION.md). Generic session UI screenshot consistent with V5. No manual digest typing in future routine tests. L01.5.37 next; no new provider call, originals or CI.
+
+## L01.5.37 — catalogue and independent status audit prepared/built
+Pinned official V1 endpoints, ID mapping and feature bits verified; new read-only stdlib probe. Local source blob exact match, amd64 offline 4/4, arm64 cross-build PASS, physical test pending. [Evidence](L01_GO_LIVE_ADMISSION.md). Companion digest manifest; no manual typing. No live access, refresh, originals or CI.
