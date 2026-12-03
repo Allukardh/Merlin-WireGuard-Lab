@@ -96,3 +96,6 @@ Actual log 3/7 entry points pass, four transport imports and Session constructio
 
 ## L01.5.6b — unittest repair PASS (02/12/2026 BRT)
 Actual full mounted log confirms python3-unittest 3.14.7-2 installed/configured, unittest.mock import PASS. Repeated installation command reports up to date and import PASS; full offline functional probe not executed. Repeat unchanged probe next. No new synthetic tests, no authentication, no original edits or Actions.
+
+## L01.5.6c — offline Core gate PASS (02/12/2026 BRT)
+Actual complete RDM log 20/20 checks, 7/7 entry points, blank Session, dummy JSON/0600/corruption and flock primitive PASS, exit0. Source review reveals potential unchanged-state SSO lock retention; prepared isolated bounded dummy observer probe. [Evidence and next command](L01_SSO_LOCK_GATE.md). No actual auth, no CI/original edits, prior 76/76 synthetic unchanged.
