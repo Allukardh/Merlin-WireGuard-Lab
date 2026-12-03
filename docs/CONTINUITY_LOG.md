@@ -249,3 +249,6 @@ Operator terminal confirmed five requests, manual human verification, SRP and TO
 
 ## L01.5.36 — read-only VPN admission probe prepared
 Source-supported account/catalogue reads with V5 session, exact original origin, fixed identity, no refresh or secrets. Two offline fixture cases prepared, not run. [Evidence](L01_GO_LIVE_ADMISSION.md). Operator build and physical test pending; no originals/CI.
+
+## L01.5.36a — live VPN access/catalogue and session reuse PASS
+Actual log confirms A/B/E, C acquisition (2823 logicals, 149 countries), v1 load validity; completeness/revision, refresh and recurrence still pending. [Evidence](L01_GO_LIVE_ADMISSION.md). Generic session UI screenshot consistent with V5. No manual digest typing in future routine tests. L01.5.37 next; no new provider call, originals or CI.
