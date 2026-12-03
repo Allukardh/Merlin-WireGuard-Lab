@@ -240,3 +240,6 @@ Official GPA issue tracker and actual external Go source provide new generic thi
 
 ## L01.5.34c — V4 physical AuthInfo acceptance
 Mounted terminal read: hash PASS, Stage1 HTTP200, Stage2 HTTP422/code9001, exit1; first confirmed AuthInfo acceptance, human challenge at SRP auth stage. No session or VPN scope. [Evidence](L01_GPA_APP_IDENTITY.md). L01.5.35 legitimate interactive completion audit next; no retries or CI.
+
+## L01.5.35 — official manual HV V5 preparation
+Bridge CLI and pinned GPA support actual user verification and explicit continuation. V5 prepared with bounded gate; [evidence](L01_GPA_APP_IDENTITY.md). No build, live test or CI; operator gate pending.

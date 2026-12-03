@@ -1,4 +1,4 @@
-// Linux-only operator-run first GPA login. No challenge solver, refresh, VPN calls or auto retry.
+// Linux-only operator-run GPA login with manual Proton verification. No solver, refresh, VPN calls or automatic retry.
 package main
 
 import (
@@ -8,6 +8,7 @@ import (
  "errors"
  "fmt"
  "net/http"
+ "net/url"
  "os"
  "os/signal"
  "path/filepath"
@@ -19,29 +20,50 @@ import (
  "golang.org/x/sys/unix"
 )
 
-const root = "/opt/merlin-wireguard-lab/go-auth-04"
+const root = "/opt/merlin-wireguard-lab/go-auth-05"
 
 type gate struct {
  next http.RoundTripper
  count int
+ total int
+ lastStatus int
  stopped bool
+ violated bool
+ resumed bool
+}
+
+// Reopen only the documented second-stage human challenge, once, after manual completion.
+// The caller must also verify the provider's typed 9001 response and obtain operator consent.
+func (g *gate) allowVerifiedContinuation() bool {
+ if g.violated || g.resumed || !g.stopped || g.count != 2 || g.total != 2 || g.lastStatus != 422 {
+  return false
+ }
+ g.count=0
+ g.lastStatus=0
+ g.stopped=false
+ g.resumed=true
+ return true
 }
 func (g *gate) RoundTrip(r *http.Request) (*http.Response, error) {
  paths := []string{"/api/auth/v4/info", "/api/auth/v4", "/api/auth/v4/2fa"}
- if g.stopped || g.count >= len(paths) || r.Method != "POST" ||
+ if g.stopped || g.total >= 5 || g.count >= len(paths) || r.Method != "POST" ||
   r.URL.Scheme != "https" || r.URL.Host != "mail.proton.me" ||
   r.URL.Path != paths[g.count] || r.URL.RawQuery != "" || r.URL.User != nil {
   g.stopped = true
+  g.violated = true
   return nil, errors.New("request outside first-login scope")
  }
  g.count++
+ g.total++
  res, err := g.next.RoundTrip(r)
  if err != nil || res == nil {
   g.stopped = true
-  fmt.Printf("Stage %d: no confirmed response\n", g.count)
+  g.violated = true
+  fmt.Printf("Request %d stage %d: no confirmed response\n", g.total,g.count)
   return res, err
  }
- fmt.Printf("Stage %d HTTP %d\n", g.count, res.StatusCode)
+ g.lastStatus=res.StatusCode
+ fmt.Printf("Request %d stage %d HTTP %d\n", g.total,g.count,res.StatusCode)
  if res.StatusCode < 200 || res.StatusCode >= 300 { g.stopped = true }
  return res, err
 }
@@ -67,7 +89,7 @@ func failure(err error) {
  var e *proton.APIError
  if errors.As(err,&e) && e != nil {
   fmt.Printf("STOP: provider HTTP %d code %d\n",e.Status,e.Code)
-  if e.IsHVError() { fmt.Println("Human verification required; no retry") }
+  if e.IsHVError() { fmt.Println("Human verification required; no further attempt") }
  } else {
   fmt.Println("STOP: authentication operation failed; no raw error emitted")
  }
@@ -104,10 +126,45 @@ func run() int {
  defer m.Close()
  ctx,cancel:=context.WithTimeout(context.Background(),90*time.Second)
  pw:=[]byte(pass);pass=""
- client,auth,err:=m.NewClientWithLogin(ctx,strings.TrimSpace(user),pw)
+ defer func(){for i:=range pw {pw[i]=0}}()
+ user=strings.TrimSpace(user)
+ client,auth,err:=m.NewClientWithLogin(ctx,user,pw)
  cancel()
+ if err!=nil {
+  var e *proton.APIError
+  if !errors.As(err,&e) || e==nil || !e.IsHVError() || e.Status!=422 || g.violated || g.count!=2 || g.total!=2 || g.lastStatus!=422 || !g.stopped {
+   failure(err);return 1
+  }
+  details,decodeErr:=e.GetHVDetails()
+  if decodeErr!=nil || details==nil || strings.TrimSpace(details.Token)=="" || len(details.Methods)==0 {
+   fmt.Println("STOP: incomplete provider verification details");return 1
+  }
+  for _,method:=range details.Methods {
+   if strings.TrimSpace(method)=="" {fmt.Println("STOP: empty verification method");return 1}
+  }
+  // Same manual verification page as official Bridge CLI. No browser automation,
+  // no frame modification, no token capture from another session, no automatic submission.
+  q:=url.Values{"methods":{strings.Join(details.Methods,",")},"token":{details.Token}}
+  verificationURL:=(&url.URL{Scheme:"https",Host:"verify.proton.me",Path:"/",RawQuery:q.Encode()}).String()
+  fmt.Println("Human verification requested by provider.")
+  fmt.Fprintln(tty,"PRIVATE: do not record or share the next URL. Open it in your browser and complete the Proton challenge yourself.")
+  fmt.Fprintln(tty,verificationURL)
+  deadline:=time.Now().Add(10*time.Minute)
+  confirm,readErr:=prompt(tty,rd,orig,"Type DONE only after Proton confirms verification (or anything else to stop): ")
+  verificationURL=""
+  q=nil
+  if readErr!=nil || confirm!="DONE" || time.Now().After(deadline) {
+   fmt.Println("STOP: manual verification not confirmed or expired");return 1
+  }
+  if !g.allowVerifiedContinuation(){fmt.Println("STOP: continuation outside allowed state");return 1}
+  fmt.Println("Operator confirmed manual verification; one continuation.")
+  ctxHV,cancelHV:=context.WithTimeout(context.Background(),90*time.Second)
+  client,auth,err=m.NewClientWithLoginWithHVToken(ctxHV,user,pw,details)
+  cancelHV()
+  details.Token=""
+  if err!=nil {failure(err);return 1}
+ }
  for i:=range pw {pw[i]=0};user=""
- if err!=nil {failure(err);return 1}
  if client==nil {fmt.Println("STOP: no client");return 1}
  defer client.Close()
  if auth.TwoFA.Enabled!=0 {
