@@ -225,3 +225,6 @@ Official Vilfo/InvizBox evidence and product-partner integration contact identif
 
 ## L01.5.32 — official ProTUN and public Rust registry
 New official core pinned and public package listing verified; transport, tunnel control and account authorization distinguished. [Evidence](L01_PROTUN_MUON_RESEARCH.md). No crate download/build, new tests, live auth, original modifications or CI. L01.5.33 offline availability/interface audit next.
+
+## L01.5.32a — prior routes rechecked before Rust
+New WebClients issue and community Go library documentation reviewed; no supported independent verification/authorization path established. [Evidence](L01_PROTUN_MUON_RESEARCH.md). No live test or code; L01.5.33 offline only, no originals/CI.
