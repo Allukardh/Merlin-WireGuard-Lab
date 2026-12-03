@@ -237,3 +237,6 @@ Official go-vpn-lib source tree and manifest identify tunnel/Local Agent tools, 
 
 ## L01.5.34b — generic third-party identity V4
 Official GPA issue tracker and actual external Go source provide new generic third-party category evidence, not a confirmed VPN grant. V4 isolated with same guards and truthful generic identity; [evidence](L01_GPA_APP_IDENTITY.md). Operator build/physical gate pending; no provider call or CI.
+
+## L01.5.34c — V4 physical AuthInfo acceptance
+Mounted terminal read: hash PASS, Stage1 HTTP200, Stage2 HTTP422/code9001, exit1; first confirmed AuthInfo acceptance, human challenge at SRP auth stage. No session or VPN scope. [Evidence](L01_GPA_APP_IDENTITY.md). L01.5.35 legitimate interactive completion audit next; no retries or CI.
