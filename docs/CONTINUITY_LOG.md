@@ -150,3 +150,6 @@ Read pinned official Bridge HV source/tests and GTK login files. Bridge implemen
 
 ## L01.5.16 — cache freshness distinction and actual Go toolchain blocker
 Read pinned Windows updater/cache/file writer; local recompute can save without new API load observation, 304 separate clocks. Existing fixture already covers this. Actual Go1.23.2, named toolchain not on PATH, temporary isolated official Go download failed DNS; no build. Prepared optional read-only laptop observation, no new tests. [Evidence](L01_TOOLCHAIN_AND_CACHE_REFRESH.md). L01 only, all five routes retained, no original edits or CI.
+
+## L01.5.17a — Windows observation and portable Go preparation
+Actual mounted attachment read in full, go.exe not on PATH, storage true, one cache file, metadata table absent. Official Go1.26.11 AMD64 ZIP and SHA256 checked; prepared guarded user-local extraction/version check and corrected metadata display. [Evidence](L01_PORTABLE_GO_PREP.md). Await operator execution, no library build/new test claimed, no real auth/original edits/CI.
