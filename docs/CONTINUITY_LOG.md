@@ -234,3 +234,6 @@ Operator requested exhausting first route and eliminating if no demonstrated sol
 
 ## L01.5.34a — Go VPN-specific library reviewed
 Official go-vpn-lib source tree and manifest identify tunnel/Local Agent tools, no account enrollment module. [Evidence](L01_GPA_APP_IDENTITY.md). No new live auth, build, tests, originals or CI. L01.5.34b focused Go authorization review remains.
+
+## L01.5.34b — generic third-party identity V4
+Official GPA issue tracker and actual external Go source provide new generic third-party category evidence, not a confirmed VPN grant. V4 isolated with same guards and truthful generic identity; [evidence](L01_GPA_APP_IDENTITY.md). Operator build/physical gate pending; no provider call or CI.

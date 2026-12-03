@@ -19,7 +19,7 @@ import (
  "golang.org/x/sys/unix"
 )
 
-const root = "/opt/merlin-wireguard-lab/go-auth-03"
+const root = "/opt/merlin-wireguard-lab/go-auth-04"
 
 type gate struct {
  next http.RoundTripper
@@ -100,7 +100,7 @@ func run() int {
  base:=http.DefaultTransport.(*http.Transport).Clone()
  defer base.CloseIdleConnections()
  g:=&gate{next:base}
- m:=proton.New(proton.WithTransport(g),proton.WithRetryCount(0),proton.WithLogger(quiet{}))
+ m:=proton.New(proton.WithAppVersion("Other_0.1.0"),proton.WithTransport(g),proton.WithRetryCount(0),proton.WithLogger(quiet{}))
  defer m.Close()
  ctx,cancel:=context.WithTimeout(context.Background(),90*time.Second)
  pw:=[]byte(pass);pass=""
