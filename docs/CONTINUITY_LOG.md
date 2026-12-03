@@ -120,3 +120,6 @@ Actual complete log HTTP422/body9001, generic ProtonAPIError, exit1. Pinned sour
 
 ## L01.5.9d — local guards, no new provider experiment
 Operator reports enabling 2FA shortly before first login and disabling before latest attempt. Full mounted log (4953 bytes) contains STOP auth-lab already exists (exit1), followed by STOP archive already exists. No new login/provider request, no evidence of 2FA-disabled outcome; no session artifact detected by archival guard at time of inspection. No reason to delete or rename directories to repeat held authentication. Keep provider hold, recommend re-enable 2FA, official verification/support. No new tests or original changes.
+
+## L01.5.9e — directory evidence and operator-requested comparison
+Complete listing both attempts contains five matching-size GnuPG files only, no session artifact. User reports 2FA setting changed before Lab vs earlier Windows official login; already disabled and requests single normal comparison. Guarded preservation of attempt-02, unchanged login once, stop any challenge/denial, no bypass. Causal attribution not established. [Evidence](L01_AUTH_COMPARISON.md). No new tests, original edits or CI.
