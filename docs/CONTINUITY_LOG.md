@@ -153,3 +153,6 @@ Read pinned Windows updater/cache/file writer; local recompute can save without 
 
 ## L01.5.17a — Windows observation and portable Go preparation
 Actual mounted attachment read in full, go.exe not on PATH, storage true, one cache file, metadata table absent. Official Go1.26.11 AMD64 ZIP and SHA256 checked; prepared guarded user-local extraction/version check and corrected metadata display. [Evidence](L01_PORTABLE_GO_PREP.md). Await operator execution, no library build/new test claimed, no real auth/original edits/CI.
+
+## L01.5.17b — portable Go PASS and package compile gate
+Actual mounted 1404-byte output: SHA256 PASS, Go1.26.11 windows/amd64, cache same size changed mtime (not provider freshness). Prepared isolated pinned compile-only package experiment for Windows and Linux ARM64, no auth or executable deployment; await operator result. [Evidence](L01_GO_BUILD_GATE.md). No new synthetic tests, original changes or CI.
