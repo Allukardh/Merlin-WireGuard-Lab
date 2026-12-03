@@ -22,3 +22,6 @@ Transfer existing built file from %LOCALAPPDATA%\Merlin-WireGuard-Lab\gpa-build-
 ```
 
 Next after physical output: audit legitimate independent interactive enrollment and VPN scope, distinguish complete auth from mere challenge recognition, and continue all five alternatives. L01 exclusive, L02–L06 suspended, no support prerequisite, no repeated denied login or bypass. Nexus/MWG6/AVP untouched.
+
+## Physical result — 2026-12-03 BRT
+Actual complete mounted terminal log (882 bytes) read directly. Operator corrected nested SFTP path to /opt/merlin-wireguard-lab/gpa-offline-arm64. SHA256 PASS, Runtime linux/arm64, all five fixture assertions PASS (no client created, typed API error, challenge status/code, challenge details, exactly one simulated request), GPA OFFLINE END, exit 0 and END. Physical linked GPA fixture accepted on ASUS; no rebuild or repeat required. This validates the pinned CGO0 executable on the actual router and dummy transport behavior, not real authorization, provider access, scope, catalog freshness, session refresh or proof of no OS-level network effects. No credentials or live requests in fixture source. Binary bytes not independently inspected by assistant. No raw terminal log published. No Actions or changes to original projects.

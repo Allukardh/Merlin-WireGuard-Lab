@@ -165,3 +165,6 @@ Actual complete 2321-byte log shows official Resty fork, both package builds CGO
 
 ## L01.5.18/19 — Windows linked fixture PASS and ARM64 gate
 Actual complete mounted 4641-byte log: Windows 5/5 offline mocked PASS, module verify, linked Linux ARM64 CGO0 artifact size 11308831 and SHA256 6b656a3a8e1e8038dc9faca9bcd87e08de1e0b7c265aa207a3fd8acb507a5730, build END. Prepared scoped transfer and hash check before router execution. [Evidence](L01_GPA_ARM64_GATE.md). No physical execution yet or real auth; no originals/CI.
+
+## L01.5.19 — ASUS linked Go fixture PASS
+Actual full 882-byte log, corrected SFTP location, SHA256 PASS, Linux ARM64, all five mocked assertions PASS, exit0. [Physical evidence](L01_GPA_ARM64_GATE.md). No new build, real login, CI or original project modifications. L01.5.20 next; all five alternatives retained.
