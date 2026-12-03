@@ -147,3 +147,6 @@ Actual full 3148-byte log 9/9 PASS, exit0, offline mock only. Public Gluetun ful
 
 ## L01.5.15 — official Go/Bridge feasibility
 Read pinned official Bridge HV source/tests and GTK login files. Bridge implements verification for Mail; independent VPN authorization/scope unproven. Actual container Go1.23.2, current upstream requires1.26.1; offline module lookup disabled. No build or new tests claimed. [Evidence](L01_GO_BRIDGE_FEASIBILITY.md). All acquisition lines retained; next L01.5.16. No original project changes, no CI.
+
+## L01.5.16 — cache freshness distinction and actual Go toolchain blocker
+Read pinned Windows updater/cache/file writer; local recompute can save without new API load observation, 304 separate clocks. Existing fixture already covers this. Actual Go1.23.2, named toolchain not on PATH, temporary isolated official Go download failed DNS; no build. Prepared optional read-only laptop observation, no new tests. [Evidence](L01_TOOLCHAIN_AND_CACHE_REFRESH.md). L01 only, all five routes retained, no original edits or CI.
