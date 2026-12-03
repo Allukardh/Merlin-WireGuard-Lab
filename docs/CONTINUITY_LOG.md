@@ -207,3 +207,6 @@ Actual complete 1026-byte log: hash PASS, Stage1 HTTP400/code2064, exit1, END. D
 
 ## L01.5.27 — official GPA development identity audit
 Default and examples verified in pinned official source; conditional upstream proxy tests do not prove independent VPN permission. [Evidence](L01_GPA_APP_IDENTITY.md). No new tests, provider requests, code, originals or CI. L01.5.28 held.
+
+## L01.5.28 — genuine GPA development default V3 prepared
+Operator explicitly requested documented development initialization experiment. Removed custom appversion override, isolated go-auth-03, two lines; no other application identity or verification changes. [Evidence](L01_GPA_APP_IDENTITY.md). Build and physical gate pending; no provider call, tests, originals or CI.
