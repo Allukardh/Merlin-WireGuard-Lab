@@ -93,3 +93,6 @@ Operator requests warnings remain visible. Reviewed pinned root environment path
 
 ## L01.5.6a — offline probe blocked by unittest (02/12/2026 BRT)
 Actual log 3/7 entry points pass, four transport imports and Session construction fail missing unittest.mock; JSON loader passes but dummy persistence/locks not reached. Entware package python3-unittest verified, targeted repair and exact probe repeat. [Evidence](L01_CORE_UNITTEST_REPAIR.md). No CI or original changes, no auth, prior synthetic unchanged.
+
+## L01.5.6b — unittest repair PASS (02/12/2026 BRT)
+Actual full mounted log confirms python3-unittest 3.14.7-2 installed/configured, unittest.mock import PASS. Repeated installation command reports up to date and import PASS; full offline functional probe not executed. Repeat unchanged probe next. No new synthetic tests, no authentication, no original edits or Actions.
