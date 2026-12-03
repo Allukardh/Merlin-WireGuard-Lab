@@ -162,3 +162,6 @@ Actual full 6999-byte operator log: GPA and dependencies fetched, Windows compil
 
 ## L01.5.17c/18 — compile PASS, linked offline gate
 Actual complete 2321-byte log shows official Resty fork, both package builds CGO0 PASS, module integrity twice. Prepared linked Go fixture with injected transport and no real requests, Windows execution then ARM64 build/hash only. [Evidence](L01_GPA_OFFLINE_PROBE.md). No new runtime test yet, no original edits/CI.
+
+## L01.5.18/19 — Windows linked fixture PASS and ARM64 gate
+Actual complete mounted 4641-byte log: Windows 5/5 offline mocked PASS, module verify, linked Linux ARM64 CGO0 artifact size 11308831 and SHA256 6b656a3a8e1e8038dc9faca9bcd87e08de1e0b7c265aa207a3fd8acb507a5730, build END. Prepared scoped transfer and hash check before router execution. [Evidence](L01_GPA_ARM64_GATE.md). No physical execution yet or real auth; no originals/CI.
