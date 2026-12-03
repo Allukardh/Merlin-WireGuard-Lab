@@ -183,3 +183,6 @@ Operador confirmou catálogo da própria conta Plus e autonomia obrigatória; co
 
 ## L01.5.23 — Go live admission protocol
 Reconciled existing fixtures, official login/terms and new Bifrost documentation (no live test per its own disclosure). Prepared seven distinct evidence gates and sanitized output contract. Admission not met: no legitimate independent enrollment compatible with prior challenge established. L01.5.24 held; [protocol](L01_GO_LIVE_ADMISSION.md). No new tests, live requests, original modifications or CI.
+
+## L01.5.24a — 2FA restored; GPA live preflight
+Operator confirmed 2FA restored. Pinned library default retries and separate 401 refresh path identified; Drive SDK precedent product-specific and excludes auth. No legitimate independent VPN enrollment established, no live executable or request. [Admission addendum](L01_GO_LIVE_ADMISSION.md). Gate held, no tests, originals or Actions.
