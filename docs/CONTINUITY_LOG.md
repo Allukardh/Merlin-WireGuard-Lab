@@ -246,3 +246,6 @@ Bridge CLI and pinned GPA support actual user verification and explicit continua
 
 ## L01.5.35a — V5 actual account authentication PASS
 Operator terminal confirmed five requests, manual human verification, SRP and TOTP success, local JSON save, exit0. Private URL excluded from repository. [Evidence](L01_GPA_APP_IDENTITY.md). VPN scope and autonomy remain unproved; L01.5.36 next. No new live request, originals or CI.
+
+## L01.5.36 — read-only VPN admission probe prepared
+Source-supported account/catalogue reads with V5 session, exact original origin, fixed identity, no refresh or secrets. Two offline fixture cases prepared, not run. [Evidence](L01_GO_LIVE_ADMISSION.md). Operator build and physical test pending; no originals/CI.
