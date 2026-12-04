@@ -11,3 +11,16 @@ HTTP200/API1000 + stable unique positive match establishes correspondence of obs
 3. If legitimate scope and prerequisites established, separately design/review one disposable identity experiment with durable local key/intent, positive readback, no activation or automatic replay; cleanup separate. No real mutation client added.
 4. Renewal evidence and actual WireGuard activation/rollback compatibility separate later gates; never experiment on active/rollback keys. Actual scope and disposition must be jointly decided. No L03–L06 until prerequisites. 
 Offline progress has reached a meaningful dependency boundary: additional speculative fixtures do not resolve provider permission or actual matching; preserve current candidate and stop rather than accumulate code. Operator can resume using this runbook. Zero Actions or original changes.
+
+## L02.3r — physical reconciliation accepted (04/12/2026)
+Operator returned home and executed L02.3p candidate once under prior runbook. Uploaded RDM log inspected in local container: 2625 bytes, SHA256 863b6344b6edd8eb0966077ae06b48c39093f9486d03f4371791bde8717247db; filename timestamp 20261204-180611 (timezone not established by log). Raw log not committed. ASUSWRT-Merlin RT-AX88U_PRO 3006.102.9_0. Manifest OK; unique executable candidate /usr/sbin/wg. HTTP200/API1000, Rows=7 ReportedTotal=25 Completeness=unproven. All five slots positive-match, not-expired, refresh future, features present. Stable before/after observation under tested code, not atomic or proof of uninterrupted traffic. Empirical public fingerprint correspondence across all five real native slots demonstrated. No native mutations or new login/refresh/clientconfig/issuance/renewal in executed command; no independent connectivity measurement.
+
+| Slot | NetShield | Accelerator | NAT-PMP | Moderate NAT |
+|---|---|---|---|---|
+| wgc1 | 2 | on | on | off |
+| wgc2 | 2 | on | off | on |
+| wgc3 | 2 | on | off | off |
+| wgc4 | 2 | on | off | on |
+| wgc5 | 1 | on | off | off |
+
+All five: NonstandardPorts=unknown, NATCombination=no-conflict-observed, ClientKeyShape=other-present, Bouncing=present, PeerName=present, PeerIP=ipv4, PeerKey=base64-32, Platform=router, UnknownFields=0. ClientKey actual representation not canonical nonzero Base64 32 bytes under current classifier; actual algorithm/encoding unknown. Do not infer PEM, OpenSSH, DER, Ed25519 or any other representation from other-present. PeerIP is recorded metadata family, not native endpoint verification or inner IPv6 support. Bouncing presence not value. Missing SafeMode cannot default. Recorded feature profile not current feature eligibility or cache admission. Previous 6 rows/24 total -> 7/25 consistent with operator-created disposable config; individual new record not identified, no proof remaining 18 represent sessions. No raw identifiers/keys or fingerprint values included. Physical read gate completed and scope consumed. No further query to explain Total. No test rerun or code/build change this documentation round. Retain existing disposable certificate for potential separately scoped legitimate comparison, no operation on active/rollback identities. No Actions/original changes. 
