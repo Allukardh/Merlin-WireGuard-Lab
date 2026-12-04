@@ -273,3 +273,6 @@ Actual later session read PASS, 2823 ID matches, 466 loads changed; prior failur
 
 ## L01.5.40a / L01.5.41 — scheduled regional audit PASS and closure review
 Actual seven experimental gates now observed PASS. Regional coverage and five-route dispositions consolidated in L01_CLOSURE_REVIEW.md, recommended Go primary. Production obligations and joint transition gate retained; no new account call, code, CI or original edits.
+
+## L01.5.42 — decisão conjunta e handoff
+Operador solicita iniciar L02 no próximo chat após 7/7. L01 experimental encerrada, Go candidato principal; revisão futura WGC registrada sem inventar ideia, baseline não vinculante. START_HERE e cursor reconciliados. [Registro consolidado](L01_TRANSITION_RECORD.md), [acordo](WORKING_AGREEMENT.md), [plano](RESEARCH_PLAN.md). Só documentação neste turno, L02.2 offline próxima, sem originais/Actions/conta/testes novos. Base cf7cf4fb77c937d2898149554ebe26073851bddb5a317b141cde4bb3db9da975.
