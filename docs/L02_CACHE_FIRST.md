@@ -73,3 +73,6 @@ O operador deseja ver as primeiras medições antes de criar certificados para s
 
 ## L02.3u — stored identity physical evidence
 [Real result](L02_CLIENTKEY_SHAPE.md): unique positive fingerprint match for the disposable manually generated config without WGC activation; recorded features and PEM SPKI Ed25519 recognized. Stored identity matching is demonstrated, not full cache admission or operational reuse. No new selection certificates; measurement-first remains.
+
+## L02.3w — external lifecycle audit
+[Review](L02_ROUTER_PRECEDENT.md) confirms cache/pending-key precedent but name-only identity and renewal/restore durability limitations. Existing Lab identity/profile checks and conservative recovery retained. Proposed separate measurement-only L02 branch awaits joint decision, not phase advancement or provision approval.
