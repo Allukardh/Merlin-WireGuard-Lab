@@ -15,3 +15,6 @@ Separate local identity matching from provider access. Current 5003 rejection on
 
 ## L02.3i actual inventory evidence
 [Corrected observation](L02_INVENTORY_ONLY.md) establishes HTTP200/API1000 and six persistent rows, matching historical dashboard count. Supersedes earlier unknown inventory read acceptance, not absence of public support contract, current features or issuance access. Positive local key match remains hypothesis.
+
+## L02.3v — new GL.iNet community precedent
+[Router precedent and boundary](L02_ROUTER_PRECEDENT.md): author-reported live persistent registration and native switching, no supported independent identity demonstrated. No adoption or live request. ProTUN previously studied in L01.
