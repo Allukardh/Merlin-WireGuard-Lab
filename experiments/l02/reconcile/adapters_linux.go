@@ -64,13 +64,17 @@ func fetchPage(c *http.Client,s session)(Page,error){
  p.Total=v.Total;p.Records=make([]Record,0,len(*v.Certificates));for _,r:=range *v.Certificates{p.Records=append(p.Records,Record{r.ClientKeyFingerprint,r.SerialNumber,r.Mode,r.ExpirationTime,r.RefreshTime,len(r.Features)>0})};return p,nil
 }
 
+func inventoryClient(t http.RoundTripper)*http.Client{
+ return &http.Client{Transport:t,Timeout:45*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
+}
+
 // RunNative is invoked only by the explicit operator diagnostic command.
 // status is returned even on rejection; matches never authorize a mutation.
 func RunNative(path string)(Observation,PageStatus,error){
  var status PageStatus
  read,e:=publicReader(path,boundedCommand);if e!=nil{return Observation{},status,e}
  t:=http.DefaultTransport.(*http.Transport).Clone();t.Proxy=nil;t.DisableKeepAlives=true;defer t.CloseIdleConnections()
- c:=&http.Client{Transport:t,Timeout:45*time.Second,CheckRedirect:func(*http.Request,[]*http.Request)error{return http.ErrUseLastResponse}}
+ c:=inventoryClient(t)
  out,e:=Observe(read,func()(Page,error){s,e:=readSessionAt(sessionPath);if e!=nil{return Page{},e};p,e:=fetchPage(c,s);status=PageStatus{p.HTTP,p.API};return p,e},time.Now().Unix());return out,status,e
 }
 type PageStatus struct { HTTP, API int }
