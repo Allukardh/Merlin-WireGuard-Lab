@@ -6,7 +6,7 @@ import (
 )
 
 func TestObserve(t *testing.T){
- fp,_:=PublicFingerprint(pk);r:=Record{fp,"s1","persistent",200,150,true};total:=24;low:=0
+ fp,_:=PublicFingerprint(pk);r:=Record{fp,"s1","persistent",200,150,true,Metadata{}};total:=24;low:=0
  cases:=[]struct{name string;page Page;first,second string;readErr,inventoryErr bool;wantCalls,wantReads int;fail bool}{
   {"accepted partial",Page{200,1000,&total,[]Record{r}},pk,pk,false,false,1,10,false},
   {"denied",Page{422,5003,nil,nil},pk,pk,false,false,1,5,true},
@@ -17,7 +17,7 @@ func TestObserve(t *testing.T){
   {"missing records",Page{200,1000,nil,nil},pk,pk,false,false,1,5,true},
   {"total too small",Page{200,1000,&low,[]Record{r}},pk,pk,false,false,1,5,true},
   {"empty observed",Page{200,1000,nil,[]Record{}},pk,pk,false,false,1,10,false},
-  {"invalid record",Page{200,1000,nil,[]Record{{"bad","s1","persistent",200,150,true}}},pk,pk,false,false,1,5,true},
+  {"invalid record",Page{200,1000,nil,[]Record{{"bad","s1","persistent",200,150,true,Metadata{}}}},pk,pk,false,false,1,5,true},
   {"oversized page",Page{200,1000,nil,make([]Record,52)},pk,pk,false,false,1,5,true},
  }
  for _,c:=range cases{t.Run(c.name,func(t *testing.T){

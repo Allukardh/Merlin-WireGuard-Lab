@@ -48,7 +48,7 @@ func publicReader(path string,run runPublicCommand)(ReadPublicKey,error){
  },nil
 }
 
-type wireRecord struct { ClientKeyFingerprint, SerialNumber, Mode string; ExpirationTime, RefreshTime int64; Features map[string]json.RawMessage }
+type wireRecord struct { ClientKeyFingerprint, SerialNumber, Mode, ClientKey string; ExpirationTime, RefreshTime int64; Features map[string]json.RawMessage }
 type wirePage struct { Code int; Total *int; Certificates *[]wireRecord }
 // Use the already observed inventory endpoint, original Lab identity and exact
 // first-page query. No feature negotiation, pagination, refresh or mutation.
@@ -61,7 +61,7 @@ func fetchPage(c *http.Client,s session)(Page,error){
  var v wirePage;if json.Unmarshal(raw,&v)!=nil{return p,errors.New("invalid inventory response")};p.API=v.Code
  if p.HTTP!=200||p.API!=1000{return p,errors.New("inventory not accepted")}
  if v.Certificates==nil||len(*v.Certificates)>51{return p,errors.New("invalid certificate list")}
- p.Total=v.Total;p.Records=make([]Record,0,len(*v.Certificates));for _,r:=range *v.Certificates{p.Records=append(p.Records,Record{r.ClientKeyFingerprint,r.SerialNumber,r.Mode,r.ExpirationTime,r.RefreshTime,len(r.Features)>0})};return p,nil
+ p.Total=v.Total;p.Records=make([]Record,0,len(*v.Certificates));for _,r:=range *v.Certificates{p.Records=append(p.Records,Record{r.ClientKeyFingerprint,r.SerialNumber,r.Mode,r.ExpirationTime,r.RefreshTime,len(r.Features)>0,describeMetadata(r.ClientKey,r.Features)})};return p,nil
 }
 
 func inventoryClient(t http.RoundTripper)*http.Client{

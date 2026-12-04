@@ -26,7 +26,7 @@ func TestRedirectPolicy(t *testing.T){
  p,e:=fetchPage(c,session{"fixture","synthetic"});if e==nil||calls!=1||p.HTTP!=302||c.Timeout!=45*time.Second{t.Fatal("redirect policy failed")}
 }
 func TestComposedObservation(t *testing.T){
- fp,_:=PublicFingerprint(pk);body,_:=json.Marshal(map[string]any{"Code":1000,"Total":24,"Certificates":[]any{map[string]any{"ClientKeyFingerprint":fp,"SerialNumber":"synthetic-serial","Mode":"persistent","ExpirationTime":200,"RefreshTime":150,"Features":map[string]any{"SplitTCP":true},"Certificate":"synthetic-certificate"}}})
+ fp,_:=PublicFingerprint(pk);body,_:=json.Marshal(map[string]any{"Code":1000,"Total":24,"Certificates":[]any{map[string]any{"ClientKeyFingerprint":fp,"SerialNumber":"synthetic-serial","Mode":"persistent","ExpirationTime":200,"RefreshTime":150,"ClientKey":pk,"Features":map[string]any{"SplitTCP":true,"NetShieldLevel":2,"Bouncing":"0","peerName":"synthetic-hidden-name"},"Certificate":"synthetic-certificate"}}})
  for _,mode:=range []string{"stable","changed","denied","unavailable"}{t.Run(mode,func(t *testing.T){
   reads,calls:=0,0
   read,e:=publicReader("/usr/sbin/wg",func(path string,args ...string)(string,error){reads++;if args[1]!="wgc1"||mode=="unavailable"{return "",errors.New("synthetic unavailable")};if mode=="changed"&&reads>5{return pk2+"\n",nil};return pk+"\n",nil});if e!=nil{t.Fatal(e)}
@@ -35,7 +35,7 @@ func TestComposedObservation(t *testing.T){
   wantCalls:=1;if mode=="unavailable"{wantCalls=0};if calls!=wantCalls||(e!=nil)!=(mode!="stable"){t.Fatal("composed disposition")}
   wantReads:=5;if mode=="stable"||mode=="changed"{wantReads=10};if reads!=wantReads{t.Fatal("read count")}
   if mode!="stable"{if len(out.Matches)!=0{t.Fatal("failed observation emitted matches")};return}
-  if out.Rows!=1||out.ReportedTotal==nil||*out.ReportedTotal!=24||out.Completeness!="unproven"||len(out.Matches)!=5||out.Matches[0].State!="positive-match"{t.Fatal("observation mismatch")}
-  encoded,_:=json.Marshal(out);for _,secret:=range []string{pk,fp,"synthetic-serial","synthetic-certificate"}{if strings.Contains(string(encoded),secret){t.Fatal("raw identity in result")}}
+  if out.Matches[0].Metadata.NetShield!="2"||out.Matches[0].Metadata.Accelerator!="on"||out.Matches[0].Metadata.ClientKeyShape!="base64-32"||out.Matches[0].Metadata.Bouncing!="present"{t.Fatal("metadata not carried")};if out.Rows!=1||out.ReportedTotal==nil||*out.ReportedTotal!=24||out.Completeness!="unproven"||len(out.Matches)!=5||out.Matches[0].State!="positive-match"{t.Fatal("observation mismatch")}
+  encoded,_:=json.Marshal(out);for _,secret:=range []string{pk,fp,"synthetic-serial","synthetic-certificate","synthetic-hidden-name"}{if strings.Contains(string(encoded),secret){t.Fatal("raw identity in result")}}
  })}
 }

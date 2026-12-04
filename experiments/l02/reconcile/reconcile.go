@@ -9,8 +9,8 @@ import (
 )
 
 type Slot struct { Name, PublicKey string }
-type Record struct { Fingerprint, Serial, Mode string; Expiry, Refresh int64; FeaturesPresent bool }
-type Match struct { Slot, State, Expiry, Refresh string; FeaturesPresent bool }
+type Record struct { Fingerprint, Serial, Mode string; Expiry, Refresh int64; FeaturesPresent bool; Metadata Metadata }
+type Match struct { Slot, State, Expiry, Refresh string; FeaturesPresent bool; Metadata Metadata }
 
 func decodeCanonical(s string, size int) ([]byte,error) {
  b,e:=base64.StdEncoding.Strict().DecodeString(s)
@@ -39,7 +39,7 @@ func Reconcile(slots []Slot, records []Record, now int64)([]Match,error){
  for i,fp:=range fingerprints{
   m:=&out[i];if fp==""{continue};if keys[fp]>1{m.State="local-key-shared";continue}
   rs:=by[fp];if len(rs)==0{m.State="not-observed";continue};if len(rs)!=1{m.State="remote-ambiguous";continue}
-  r:=rs[0];m.State="positive-match";m.FeaturesPresent=r.FeaturesPresent
+  r:=rs[0];m.State="positive-match";m.FeaturesPresent=r.FeaturesPresent;m.Metadata=r.Metadata
   if r.Expiry>0{if r.Expiry<=now{m.Expiry="expired"}else{m.Expiry="not-expired"}}
   if r.Refresh>0{if r.Refresh<=now{m.Refresh="due"}else{m.Refresh="future"}}
  }

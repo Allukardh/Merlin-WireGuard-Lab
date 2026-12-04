@@ -14,7 +14,7 @@ func TestPublicFingerprint(t *testing.T){
 }
 func TestReconcile(t *testing.T){
  a:=Slot{"wgc1",pk};b:=Slot{"wgc2",pk2};bad:=Slot{"wgc3",""};fp,_:=PublicFingerprint(pk);fp2,_:=PublicFingerprint(pk2)
- r:=Record{fp,"s1","persistent",200,150,true};r2:=Record{fp2,"s2","persistent",100,90,false};dup:=r;dup.Serial="s3";zero:=r;zero.Expiry=0;zero.Refresh=0
+ r:=Record{fp,"s1","persistent",200,150,true,Metadata{}};r2:=Record{fp2,"s2","persistent",100,90,false,Metadata{}};dup:=r;dup.Serial="s3";zero:=r;zero.Expiry=0;zero.Refresh=0
  cases:=[]struct{name string;slots []Slot;records []Record;states []string;fail bool}{
   {"positive",[]Slot{a},[]Record{r},[]string{"positive-match"},false},
   {"missing remote",[]Slot{a},nil,[]string{"not-observed"},false},
@@ -23,8 +23,8 @@ func TestReconcile(t *testing.T){
   {"shared local",[]Slot{a,{"wgc2",pk}},[]Record{r},[]string{"local-key-shared","local-key-shared"},false},
   {"two matches",[]Slot{a,b},[]Record{r,r2},[]string{"positive-match","positive-match"},false},
   {"repeat serial",[]Slot{a},[]Record{r,r},nil,true},
-  {"wrong mode",[]Slot{a},[]Record{{fp,"s1","session",200,150,true}},nil,true},
-  {"bad fingerprint",[]Slot{a},[]Record{{"x","s1","persistent",200,150,true}},nil,true},
+  {"wrong mode",[]Slot{a},[]Record{{fp,"s1","session",200,150,true,Metadata{}}},nil,true},
+  {"bad fingerprint",[]Slot{a},[]Record{{"x","s1","persistent",200,150,true,Metadata{}}},nil,true},
   {"invalid slot",[]Slot{{"wgc6",pk}},[]Record{r},nil,true},
   {"duplicate slot",[]Slot{a,a},[]Record{r},nil,true},
   {"empty",nil,nil,nil,false},
