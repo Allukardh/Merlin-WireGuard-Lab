@@ -13,3 +13,6 @@ L02.3o offline study the exact renewal public-key representation and returned id
 
 ## L02.3q follow-up
 [Minimum physical gate and capacity disposition](L02_PHYSICAL_GATE.md). Public advertised 10 devices vs observed MaxConnect11 unknown semantics, registration cap unknown; no new provider query or write permission.
+
+## L02.3u follow-up
+[Stored identity actual readback](L02_CLIENTKEY_SHAPE.md): PEM SPKI Ed25519 confirmed on disposable record and positive fingerprint match. Original opaque returned ClientKey representation now identified on one record; no renewal or issuance attempt and no independent write authorization. Clientconfig 5003, feature eligibility and registration headroom still unresolved.

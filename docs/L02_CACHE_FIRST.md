@@ -70,3 +70,6 @@ O operador deseja ver as primeiras medições antes de criar certificados para s
 
 ## L02.3t — stored identity candidate
 [Evidence](L02_CLIENTKEY_SHAPE.md): read-only stored public key reconciliation prepared, 89 named regression subcases passed; no actual stored identity match or cache admission yet.
+
+## L02.3u — stored identity physical evidence
+[Real result](L02_CLIENTKEY_SHAPE.md): unique positive fingerprint match for the disposable manually generated config without WGC activation; recorded features and PEM SPKI Ed25519 recognized. Stored identity matching is demonstrated, not full cache admission or operational reuse. No new selection certificates; measurement-first remains.
