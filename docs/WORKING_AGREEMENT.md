@@ -41,3 +41,6 @@ Determinação expressa: ao concluir Lab e antes de retomar/integrar Nexus, disc
 
 ## L02 — flexibilidade WAN e preferência arquitetural preliminar (03/12/2026)
 Operador requer que o futuro produto reconheça mudanças de provedor e recuperação de IPv6 WAN, sem ficar preso à limitação PPPoE observada. Estado estrutural e entrega fim a fim distintos; causa da falha anterior desconhecida. Adaptabilidade a famílias internas/externas, interfaces, rotas, prefixos e MTU, sem comprometer isolamento/kill switch. Preferência preliminar por um binário Go modular pela facilidade de alterações transversais; não é escolha definitiva. Registrar e discutir na [pauta pós-Lab](POST_LAB_ARCHITECTURE.md), antes da retomada Nexus; não implementar nem repetir diagnóstico físico agora.
+
+## L02 — identidade por configuração (03/12/2026)
+Operador confirma que uma chave privada distinta por configuração é aceitável; retarget de chave entre servidores não é requisito de viabilidade. Priorizar identidade persistente compatível com WireGuard nativo e visível no inventário do painel Proton; comprovação prática pendente. Não inferir autorização de emissão, nem reutilizar chave entre servidores sem evidência. Cache-first permanece obrigatório.
