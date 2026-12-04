@@ -12,3 +12,6 @@ Separate local identity matching from provider access. Current 5003 rejection on
 
 ## L02.3g follow-up
 [Independent inventory-only candidate](L02_INVENTORY_ONLY.md); no live access or resolution of 5003.
+
+## L02.3i actual inventory evidence
+[Corrected observation](L02_INVENTORY_ONLY.md) establishes HTTP200/API1000 and six persistent rows, matching historical dashboard count. Supersedes earlier unknown inventory read acceptance, not absence of public support contract, current features or issuance access. Positive local key match remains hypothesis.
