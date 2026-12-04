@@ -270,3 +270,6 @@ Delayed execution and HTTP200 headers observed, body read/size failure ambiguous
 
 ## L01.5.39c / L01.5.40 — diagnostic PASS and regional audit built
 Actual later session read PASS, 2823 ID matches, 466 loads changed; prior failure not reproduced. New regional aggregate audit compiled and native offline 5/5, ARM64 pending. [Evidence](L01_GO_LIVE_ADMISSION.md). No new provider call, refresh, originals or CI.
+
+## L01.5.40a / L01.5.41 — scheduled regional audit PASS and closure review
+Actual seven experimental gates now observed PASS. Regional coverage and five-route dispositions consolidated in L01_CLOSURE_REVIEW.md, recommended Go primary. Production obligations and joint transition gate retained; no new account call, code, CI or original edits.

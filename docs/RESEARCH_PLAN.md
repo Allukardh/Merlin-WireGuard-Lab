@@ -41,3 +41,6 @@ Python Core + interactive human verification: eliminated from active candidates 
 
 ### L01 — adequação regional
 Avaliar catálogo recebido para as cinco funções WGC com recorte de seleção nas Américas e estudo prioritário da América do Sul, sem preferência automática pelo Brasil. Preservar inventário integral e distinguir país anunciado de localização física; [diretriz](WORKING_AGREEMENT.md). Não tratar histórico Surfshark como evidência Proton; nenhuma medição ou mudança de produção nesta rodada.
+
+### L01.5.41 — technical closure review
+All seven experimental gates observed PASS. [Closure review](L01_CLOSURE_REVIEW.md): account-visible truncated catalogue, regional preliminary coverage, Go primary recommendation, all five routes disposed within reviewed evidence. Await explicit joint acceptance of L01 feasibility and transition; L02–L06 remain suspended. No production durability, provisioning, actual role suitability or performance claim.
