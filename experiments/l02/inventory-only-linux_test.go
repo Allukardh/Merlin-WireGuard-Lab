@@ -29,3 +29,16 @@ func TestInventoryOnly(t *testing.T){
 func TestClientConfigNotAllowed(t *testing.T){
  f:=&scopedTransport{t:t};c:=&http.Client{Transport:f};if _,e:=get(c,session{},"/vpn/v2/clientconfig",nil);e==nil || f.calls!=0{t.Fatal("out-of-scope request")}
 }
+
+func TestObservedPage(t *testing.T){
+ six:=6; more:=52; low:=5
+ cases:=[]struct{name string;body string;rows int;total *int;end string;fail bool}{
+  {"short mismatch",page(6,0,&more),6,&more,"short-page-total-disagrees",true},
+  {"empty mismatch",page(0,0,&six),0,&six,"short-page-total-disagrees",true},
+  {"full page budget",page(51,0,&more),51,&more,"page-budget",true},
+  {"matching total",page(6,0,&six),6,&six,"reported-total",false},
+  {"no total",page(6,0,nil),6,nil,"short-page",false},
+  {"total below rows",page(6,0,&low),0,&low,"",true},
+ }
+ for _,x:=range cases{t.Run(x.name,func(t *testing.T){f:=&scopedTransport{t:t,status:200,body:x.body};a,e:=inventoryBounded(&http.Client{Transport:f},session{UID:"fixture",AccessToken:"synthetic"},100,1);if (e!=nil)!=x.fail||f.calls!=1||a.Rows!=x.rows||a.Distinct!=x.rows||a.End!=x.end||(a.ReportedTotal==nil)!=(x.total==nil)||(x.total!=nil&&*a.ReportedTotal!=*x.total){t.Fatalf("unexpected aggregate %+v error=%v",a,e)}})}
+}

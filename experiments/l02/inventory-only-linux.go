@@ -23,7 +23,7 @@ const maxBody = 4 << 20
 type session struct { UID, AccessToken string }
 type cert struct { SerialNumber, ClientKeyFingerprint, Mode string; ExpirationTime, RefreshTime *int64; Features map[string]json.RawMessage }
 type envelope struct { Code int; FeatureFlags map[string]*bool; Certificates *[]cert; Total *int }
-type summary struct { Pages, Rows, Distinct, Expired, UnknownExpiry, UnknownRefresh, WithFeatures, AmbiguousFingerprints int; End string }
+type summary struct { ReportedTotal *int; Pages, Rows, Distinct, Expired, UnknownExpiry, UnknownRefresh, WithFeatures, AmbiguousFingerprints int; End string }
 
 func readSession() (session,error) { return readSessionAt(sessionPath) }
 func readSessionAt(path string) (session,error) {
@@ -47,25 +47,25 @@ func get(c *http.Client,s session,path string,q url.Values)(envelope,error){
 }
 func inventory(c *http.Client,s session,now int64)(summary,error){return inventoryBounded(c,s,now,maxPages)}
 func inventoryBounded(c *http.Client,s session,now int64,budget int)(summary,error){
- var a summary;serials:=map[string]bool{};latest:=map[string]cert{};cursor:="";offset:=0;mode:="";reportedTotal:=-1;ambiguous:=map[string]bool{}
+ var a summary;var terminalErr error;serials:=map[string]bool{};latest:=map[string]cert{};cursor:="";offset:=0;mode:="";reportedTotal:=-1;ambiguous:=map[string]bool{}
  for i:=0;i<budget;i++{
   q:=url.Values{"Mode":{"persistent"},"Limit":{strconv.Itoa(pageSize)},"Offset":{strconv.Itoa(offset)}};if cursor!=""{q.Set("BeginID",cursor)}
-  v,e:=get(c,s,"/vpn/v1/certificate/all",q);if e!=nil{return a,e};a.Pages++
+  v,e:=get(c,s,"/vpn/v1/certificate/all",q);if e!=nil{return a,e};a.Pages++;a.ReportedTotal=v.Total
   if v.Certificates==nil{return a,fmt.Errorf("missing certificate list")};rows:=*v.Certificates;if len(rows)>pageSize{return a,fmt.Errorf("page exceeds requested limit")}
   nextMode:="offset";if v.Total!=nil{if *v.Total<0||*v.Total<len(rows){return a,fmt.Errorf("invalid total")};nextMode="cursor";if reportedTotal<0{reportedTotal=*v.Total}else if reportedTotal!=*v.Total{return a,fmt.Errorf("total changed; contract uncertain")}};if mode!=""&&mode!=nextMode{return a,fmt.Errorf("pagination contract changed")};mode=nextMode
   for _,r:=range rows{if r.Mode!="persistent"||r.SerialNumber==""||r.ClientKeyFingerprint==""||serials[r.SerialNumber]{return a,fmt.Errorf("unexpected mode, missing ID or repeated serial")};serials[r.SerialNumber]=true;a.Rows++;old,ok:=latest[r.ClientKeyFingerprint];if ok{ambiguous[r.ClientKeyFingerprint]=true};if !ok||(r.ExpirationTime!=nil&&(old.ExpirationTime==nil||*r.ExpirationTime>*old.ExpirationTime)){latest[r.ClientKeyFingerprint]=r}}
   if v.Total!=nil&&a.Rows>*v.Total{return a,fmt.Errorf("observed rows exceed total")};if v.Total!=nil&&a.Rows==*v.Total{a.End="reported-total";break}
-  if len(rows)<pageSize{if v.Total!=nil{return a,fmt.Errorf("total exceeds observed rows at end")};a.End="short-page";break}
+  if len(rows)<pageSize{if v.Total!=nil{a.End="short-page-total-disagrees";terminalErr=fmt.Errorf("total exceeds observed rows at end");break};a.End="short-page";break}
   if mode=="cursor"{cursor=rows[len(rows)-1].SerialNumber}else{offset+=len(rows)}
  }
- if a.End==""{return a,fmt.Errorf("page budget exhausted")};a.Distinct=len(latest);a.AmbiguousFingerprints=len(ambiguous)
+ if a.End==""{a.End="page-budget";terminalErr=fmt.Errorf("page budget exhausted")};a.Distinct=len(latest);a.AmbiguousFingerprints=len(ambiguous)
  for k,r:=range latest{if ambiguous[k]{continue};if r.ExpirationTime==nil||*r.ExpirationTime<=0{a.UnknownExpiry++}else if *r.ExpirationTime<=now{a.Expired++};if r.RefreshTime==nil||*r.RefreshTime<=0{a.UnknownRefresh++};if len(r.Features)>0{a.WithFeatures++}}
- return a,nil
+ return a,terminalErr
 }
 func run(c *http.Client,s session,now int64)error{
  fmt.Println("Feature negotiation: NOT REQUESTED; unknown; provisioning disabled")
- a,e:=inventoryBounded(c,s,now,1);if e!=nil{return e};fmt.Printf("Pages=%d Rows=%d DistinctFingerprints=%d Expired=%d UnknownExpiry=%d UnknownRefresh=%d WithFeatures=%d AmbiguousFingerprints=%d End=%s\n",a.Pages,a.Rows,a.Distinct,a.Expired,a.UnknownExpiry,a.UnknownRefresh,a.WithFeatures,a.AmbiguousFingerprints,a.End)
- fmt.Println("Traversal observed; atomic completeness, revocation, local key possession and spare capacity unproven");return nil
+ a,e:=inventoryBounded(c,s,now,1);if a.End==""{return e};total:="unknown";if a.ReportedTotal!=nil{total=strconv.Itoa(*a.ReportedTotal)};fmt.Printf("ReportedTotal=%s Completeness=unproven\n",total);fmt.Printf("Pages=%d Rows=%d DistinctFingerprints=%d Expired=%d UnknownExpiry=%d UnknownRefresh=%d WithFeatures=%d AmbiguousFingerprints=%d End=%s\n",a.Pages,a.Rows,a.Distinct,a.Expired,a.UnknownExpiry,a.UnknownRefresh,a.WithFeatures,a.AmbiguousFingerprints,a.End)
+ fmt.Println("Traversal observed; atomic completeness, revocation, local key possession and spare capacity unproven");return e
 }
 type fake struct{calls int; bodies []string; deny bool}
 func(f *fake)RoundTrip(r *http.Request)(*http.Response,error){
