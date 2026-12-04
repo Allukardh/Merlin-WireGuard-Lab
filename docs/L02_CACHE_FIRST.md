@@ -16,3 +16,44 @@
 - Next fixtures after read-only gate: repeat selection, profile/label drift, missing local key, stale/ambiguous remote inventory, reboot, concurrent same demand, ambiguous issuance, expiry, active rollback pin. L02.2 model reused, not new product controller.
 
 No account call, cache implementation or physical test in this change. No provider support guarantee. Roles of WGCs remain revisable.
+
+## L02.3c — decision-only lifecycle fixture (offline)
+Base f1ba625130a7e5962e20dc311f6606a859c3b1821159fa5491c2642b1774c94c. Operator confirms security proportionality, dynamic rotation and post-Lab architecture discussion. [Permanent agreement](WORKING_AGREEMENT.md), [post-Lab gate](POST_LAB_ARCHITECTURE.md). Simple private local files acceptable; no additional vault/encryption without demonstrated need; no secrets in Git/logs. Preserve previous L02.3b live inventory gate.
+[cache-lifecycle.mjs](../experiments/l02/cache-lifecycle.mjs) 37/37 assertions executed on exact function in V8, no Node CLI wrapper execution. Tests normalized synthetic records only, not actual persistence/restart, concurrency locks, crypto, provider or router. JSON round-trip is restart model, in-flight flag is observation not atomic exclusion. "absent-confirmed" is hypothetical positive reconciliation, not absence from list. Reuse is a decision about material only, not tunnel activation or approval; existing active/rollback identity cannot be borrowed. No actual implementation or mutation, no TTL/threshold selected. Provider outage reuse requires previously fresh evidence; otherwise hold. No auto deletion. Active-slot no-op separate from borrowing active identity; not modeled here.
+- PASS compatible cache hit
+- PASS same demand repeated
+- PASS restart reconstructed record
+- PASS load change does not create
+- PASS no actual demand
+- PASS new logical not demand
+- PASS missing truncated catalogue
+- PASS stale catalogue
+- PASS ineligible profile
+- PASS unknown remote state
+- PASS stale remote state
+- PASS missing private key
+- PASS foreign identity
+- PASS unknown revocation
+- PASS absent remote with local record
+- PASS duplicate local matches
+- PASS label changed
+- PASS profile changed
+- PASS peer changed
+- PASS active identity not borrowed
+- PASS rollback identity not borrowed
+- PASS renewal not demonstrated
+- PASS renewal not authorized
+- PASS renewal scoped still candidate
+- PASS missing record but remote exists
+- PASS true miss review only
+- PASS true miss unknown capacity
+- PASS true miss approved scope candidate
+- PASS provider denial no issuance
+- PASS provider outage cache read only
+- PASS parallel demand observes intent
+- PASS ambiguous response no replay
+- PASS active pin
+- PASS rollback pin
+- PASS catalogue disappearance no deletion
+- PASS foreign record no deletion
+- PASS ordinary retention only review

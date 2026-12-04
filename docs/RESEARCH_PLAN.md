@@ -49,3 +49,6 @@ All seven experimental gates observed PASS. [Closure review](L01_CLOSURE_REVIEW.
 
 ### L01.5.42 — decisão vigente
 L01 experimental encerrada conjuntamente, L02.2 primeira dependência offline (revisar L02.1 e fonte oficial de identidade/provisionamento com sessão própria comprovada). L03–L06 ordem original; sem liberação física, produto, originais ou Actions. [Acordo](WORKING_AGREEMENT.md), [registro](L01_TRANSITION_RECORD.md) e cursor prevalecem sobre holds históricos.
+
+### Pós-Lab — gate arquitetural solicitado pelo operador
+[POST_LAB_ARCHITECTURE.md](POST_LAB_ARCHITECTURE.md): antes de retomada/integração Nexus, deliberação conjunta sobre um ou múltiplos binários Go, fronteiras, contratos/compatibilidade e atualizações. Não iniciar produto agora. L04/L06 deverão embasar rodízio adaptativo e despriorização regional reversível, tamanho e cadência por evidência, separar elegibilidade, pré-medição e validação por túnel. Nenhum catálogo ausente/truncado implica revogação. [Acordo](WORKING_AGREEMENT.md).
