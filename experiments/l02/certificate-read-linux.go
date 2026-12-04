@@ -23,11 +23,12 @@ const maxBody = 4 << 20
 type session struct { UID, AccessToken string }
 type cert struct { SerialNumber, ClientKeyFingerprint, Mode string; ExpirationTime, RefreshTime *int64; Features map[string]json.RawMessage }
 type envelope struct { Code int; FeatureFlags map[string]*bool; Certificates *[]cert; Total *int }
-type summary struct { Pages, Rows, Distinct, Expired, UnknownExpiry, UnknownRefresh, WithFeatures int; End string }
+type summary struct { Pages, Rows, Distinct, Expired, UnknownExpiry, UnknownRefresh, WithFeatures, AmbiguousFingerprints int; End string }
 
-func readSession() (session,error) {
+func readSession() (session,error) { return readSessionAt(sessionPath) }
+func readSessionAt(path string) (session,error) {
  var s session
- fd,e:=syscall.Open(sessionPath,syscall.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_CLOEXEC,0); if e!=nil{return s,fmt.Errorf("session unavailable")}
+ fd,e:=syscall.Open(path,syscall.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_CLOEXEC,0); if e!=nil{return s,fmt.Errorf("session unavailable")}
  f:=os.NewFile(uintptr(fd),"session"); defer f.Close(); var st syscall.Stat_t
  if syscall.Fstat(fd,&st)!=nil||st.Mode&syscall.S_IFMT!=syscall.S_IFREG||st.Mode&0777!=0600||st.Uid!=uint32(os.Geteuid())||st.Size<1||st.Size>65536{return s,fmt.Errorf("unsafe session")}
  d:=json.NewDecoder(io.LimitReader(f,65537)); if d.Decode(&s)!=nil{return s,fmt.Errorf("invalid session")};var tail any;if d.Decode(&tail)!=io.EOF{return s,fmt.Errorf("invalid session tail")}
@@ -45,25 +46,25 @@ func get(c *http.Client,s session,path string,q url.Values)(envelope,error){
  fmt.Printf("HTTP=%d API=%d\n",r.StatusCode,v.Code);if r.StatusCode!=200||v.Code!=1000{return v,fmt.Errorf("access not accepted; no retry")};return v,nil
 }
 func inventory(c *http.Client,s session,now int64)(summary,error){
- var a summary;serials:=map[string]bool{};latest:=map[string]cert{};cursor:="";offset:=0;mode:=""
+ var a summary;serials:=map[string]bool{};latest:=map[string]cert{};cursor:="";offset:=0;mode:="";reportedTotal:=-1;ambiguous:=map[string]bool{}
  for i:=0;i<maxPages;i++{
   q:=url.Values{"Mode":{"persistent"},"Limit":{strconv.Itoa(pageSize)},"Offset":{strconv.Itoa(offset)}};if cursor!=""{q.Set("BeginID",cursor)}
   v,e:=get(c,s,"/vpn/v1/certificate/all",q);if e!=nil{return a,e};a.Pages++
   if v.Certificates==nil{return a,fmt.Errorf("missing certificate list")};rows:=*v.Certificates;if len(rows)>pageSize{return a,fmt.Errorf("page exceeds requested limit")}
-  nextMode:="offset";if v.Total!=nil{if *v.Total<0||*v.Total<len(rows){return a,fmt.Errorf("invalid total")};nextMode="cursor"};if mode!=""&&mode!=nextMode{return a,fmt.Errorf("pagination contract changed")};mode=nextMode
-  for _,r:=range rows{if r.Mode!="persistent"||r.SerialNumber==""||r.ClientKeyFingerprint==""||serials[r.SerialNumber]{return a,fmt.Errorf("unexpected mode, missing ID or repeated serial")};serials[r.SerialNumber]=true;a.Rows++;old,ok:=latest[r.ClientKeyFingerprint];if !ok||(r.ExpirationTime!=nil&&(old.ExpirationTime==nil||*r.ExpirationTime>*old.ExpirationTime)){latest[r.ClientKeyFingerprint]=r}}
-  if len(rows)<pageSize{a.End="short-page";if v.Total!=nil&&*v.Total>a.Rows{return a,fmt.Errorf("total exceeds observed rows at end")};break}
-  if v.Total!=nil&&*v.Total==len(rows){a.End="reported-page-end";break}
+  nextMode:="offset";if v.Total!=nil{if *v.Total<0||*v.Total<len(rows){return a,fmt.Errorf("invalid total")};nextMode="cursor";if reportedTotal<0{reportedTotal=*v.Total}else if reportedTotal!=*v.Total{return a,fmt.Errorf("total changed; contract uncertain")}};if mode!=""&&mode!=nextMode{return a,fmt.Errorf("pagination contract changed")};mode=nextMode
+  for _,r:=range rows{if r.Mode!="persistent"||r.SerialNumber==""||r.ClientKeyFingerprint==""||serials[r.SerialNumber]{return a,fmt.Errorf("unexpected mode, missing ID or repeated serial")};serials[r.SerialNumber]=true;a.Rows++;old,ok:=latest[r.ClientKeyFingerprint];if ok{ambiguous[r.ClientKeyFingerprint]=true};if !ok||(r.ExpirationTime!=nil&&(old.ExpirationTime==nil||*r.ExpirationTime>*old.ExpirationTime)){latest[r.ClientKeyFingerprint]=r}}
+  if v.Total!=nil&&a.Rows>*v.Total{return a,fmt.Errorf("observed rows exceed total")};if v.Total!=nil&&a.Rows==*v.Total{a.End="reported-total";break}
+  if len(rows)<pageSize{if v.Total!=nil{return a,fmt.Errorf("total exceeds observed rows at end")};a.End="short-page";break}
   if mode=="cursor"{cursor=rows[len(rows)-1].SerialNumber}else{offset+=len(rows)}
  }
- if a.End==""{return a,fmt.Errorf("page budget exhausted")};a.Distinct=len(latest)
- for _,r:=range latest{if r.ExpirationTime==nil||*r.ExpirationTime<=0{a.UnknownExpiry++}else if *r.ExpirationTime<=now{a.Expired++};if r.RefreshTime==nil||*r.RefreshTime<=0{a.UnknownRefresh++};if len(r.Features)>0{a.WithFeatures++}}
+ if a.End==""{return a,fmt.Errorf("page budget exhausted")};a.Distinct=len(latest);a.AmbiguousFingerprints=len(ambiguous)
+ for k,r:=range latest{if ambiguous[k]{continue};if r.ExpirationTime==nil||*r.ExpirationTime<=0{a.UnknownExpiry++}else if *r.ExpirationTime<=now{a.Expired++};if r.RefreshTime==nil||*r.RefreshTime<=0{a.UnknownRefresh++};if len(r.Features)>0{a.WithFeatures++}}
  return a,nil
 }
 func run(c *http.Client,s session,now int64)error{
  v,e:=get(c,s,"/vpn/v2/clientconfig",nil);if e!=nil{return e};if v.FeatureFlags==nil{return fmt.Errorf("missing feature flags")}
  for _,k:=range []string{"NetShield","ModerateNAT","PortForwarding","VpnAccelerator","SafeMode"}{x,ok:=v.FeatureFlags[k];if !ok||x==nil{fmt.Printf("%s=unknown\n",k)}else{fmt.Printf("%s=%t\n",k,*x)}}
- a,e:=inventory(c,s,now);if e!=nil{return e};fmt.Printf("Pages=%d Rows=%d DistinctFingerprints=%d Expired=%d UnknownExpiry=%d UnknownRefresh=%d WithFeatures=%d End=%s\n",a.Pages,a.Rows,a.Distinct,a.Expired,a.UnknownExpiry,a.UnknownRefresh,a.WithFeatures,a.End)
+ a,e:=inventory(c,s,now);if e!=nil{return e};fmt.Printf("Pages=%d Rows=%d DistinctFingerprints=%d Expired=%d UnknownExpiry=%d UnknownRefresh=%d WithFeatures=%d AmbiguousFingerprints=%d End=%s\n",a.Pages,a.Rows,a.Distinct,a.Expired,a.UnknownExpiry,a.UnknownRefresh,a.WithFeatures,a.AmbiguousFingerprints,a.End)
  fmt.Println("Traversal observed; atomic completeness, revocation, local key possession and spare capacity unproven");return nil
 }
 type fake struct{calls int; bodies []string; deny bool}
