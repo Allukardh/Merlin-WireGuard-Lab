@@ -76,3 +76,6 @@ O operador deseja ver as primeiras medições antes de criar certificados para s
 
 ## L02.3w — external lifecycle audit
 [Review](L02_ROUTER_PRECEDENT.md) confirms cache/pending-key precedent but name-only identity and renewal/restore durability limitations. Existing Lab identity/profile checks and conservative recovery retained. Proposed separate measurement-only L02 branch awaits joint decision, not phase advancement or provision approval.
+
+## L02.4g — canonical identity hypothesis, operator-approved strategy revision
+One canonical identity per WGC1–5, reuse existing principal certificates if validated, dynamic compatible peer selection. Autonomous issuance/renewal investigation frozen as contingency, not solved; previous requirement of immediate independent provisioning superseded by explicit operator decision. Preserve expiry awareness/manual renewal needs, no universal portability or feature equivalence assumption. No cache implementation or admission yet. [Control](L02_PORTABILITY_CONTROL.md) and [agreement](WORKING_AGREEMENT.md).
