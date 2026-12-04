@@ -79,3 +79,6 @@ O operador deseja ver as primeiras medições antes de criar certificados para s
 
 ## L02.4g — canonical identity hypothesis, operator-approved strategy revision
 One canonical identity per WGC1–5, reuse existing principal certificates if validated, dynamic compatible peer selection. Autonomous issuance/renewal investigation frozen as contingency, not solved; previous requirement of immediate independent provisioning superseded by explicit operator decision. Preserve expiry awareness/manual renewal needs, no universal portability or feature equivalence assumption. No cache implementation or admission yet. [Control](L02_PORTABILITY_CONTROL.md) and [agreement](WORKING_AGREEMENT.md).
+
+## L02.4h — physical batch positive, architecture proposal pending
+[Evidence](L02_PORTABILITY_CONTROL.md): disposable identity operational at three peer/endpoint pairs and reversible, IPv4 only. Recommendation for discussion: fixed slot, versionable/replaceable credential and registered profile, independent configurable functional policy and dynamic compatible peer. Five normal identities, not immutable lifetime ceiling; preserve expiry/last known good; no automatic issue on retarget, no universal feature/identity guarantee. No role decision or implementation. Joint L02 viability/cleanup gate pending.
