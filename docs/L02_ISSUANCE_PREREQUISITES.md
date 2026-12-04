@@ -10,3 +10,6 @@ L02.3o offline study the exact renewal public-key representation and returned id
 
 ## L02.3o follow-up
 [Recorded profile and renewal readback](L02_FEATURE_READBACK.md): exact ClientKey role and strict metadata comparison, synthetic only. No issuance or feature eligibility proved.
+
+## L02.3q follow-up
+[Minimum physical gate and capacity disposition](L02_PHYSICAL_GATE.md). Public advertised 10 devices vs observed MaxConnect11 unknown semantics, registration cap unknown; no new provider query or write permission.
