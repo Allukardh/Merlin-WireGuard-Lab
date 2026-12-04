@@ -17,3 +17,6 @@ Operator supplied a newly created disposable manual .conf for local inspection, 
 
 ## L02.3r real metadata
 [Actual physical evidence](L02_PHYSICAL_GATE.md): 5/5 positive matches with recorded feature categories, ClientKeyShape other-present for all five (exact representation unknown), NonstandardPorts unknown. Physical reconciliation demonstrated; issuance/renewal and current eligibility still unproven. Prior one-shot scope consumed.
+
+## L02.3s follow-up
+[ClientKey representation study](L02_CLIENTKEY_SHAPE.md): official PEM SPKI evidence, new offline classifier not wired into existing diagnostic; real persistent format pending.
