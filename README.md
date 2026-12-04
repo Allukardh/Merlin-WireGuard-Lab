@@ -4,8 +4,8 @@ Laboratório independente para investigar provisionamento e substituição de se
 
 [Comece aqui](START_HERE.md) · [Acordo permanente](docs/WORKING_AGREEMENT.md) · [Protocolo de continuidade](docs/PROJECT_CONTINUITY_STANDARD.md) · [Cursor único](docs/CHAT_HANDOFF.md)
 
-## Estado da pesquisa (03/12/2026)
-L01 experimental encerrada por decisão conjunta: 7/7 gates observados no ASUS, catálogo recebido, status V1, renovação e aquisição agendada. Go candidato principal, não produto. [Revisão final](docs/L01_CLOSURE_REVIEW.md) · [Registro de transição](docs/L01_TRANSITION_RECORD.md). L02 offline na próxima retomada, L03–L06 conforme gates. Funções WGC históricas revisáveis; nenhum remapeamento autorizado.
+## Estado da pesquisa (04/12/2026)
+L01 experimental encerrada por decisão conjunta (7/7 gates): autenticação própria, catálogo/status, refresh e leitura agendada. [Revisão L01](docs/L01_CLOSURE_REVIEW.md). L02 encerrada por decisão conjunta: reconhecimento de identidades, portabilidade IPv4 em três pares de peer/endpoint e reversibilidade; provisionamento/renovação independentes congelados como contingência. [Transição L02](docs/L02_TRANSITION_RECORD.md) · [Perfis canônicos](docs/L02_CANONICAL_SLOTS.md). Próxima retomada L03.1 offline. Quatro perfis de produção + LAB nativo WGC5 com quatro identidades espelhadas aprovados como desenho, não implantação. L04–L06 seguem seus gates; IPv6, funcionalidades, isolamento e continuidade não homologados pela L02.
 
 ## Por que existe
 A migração Surfshark → Proton, perfis especializados e o estudo de 01/12/2026 mudaram a pergunta: manter a associação do dispositivo ao WGC e descobrir se o servidor remoto desse perfil pode ser selecionado dinamicamente, com configuração compatível, continuidade mensurável e recuperação segura. A necessidade concreta de IPv6 seletivo permanece. Nenhuma decisão de produto antes da evidência.

@@ -276,3 +276,6 @@ Actual seven experimental gates now observed PASS. Regional coverage and five-ro
 
 ## L01.5.42 — decisão conjunta e handoff
 Operador solicita iniciar L02 no próximo chat após 7/7. L01 experimental encerrada, Go candidato principal; revisão futura WGC registrada sem inventar ideia, baseline não vinculante. START_HERE e cursor reconciliados. [Registro consolidado](L01_TRANSITION_RECORD.md), [acordo](WORKING_AGREEMENT.md), [plano](RESEARCH_PLAN.md). Só documentação neste turno, L02.2 offline próxima, sem originais/Actions/conta/testes novos. Base cf7cf4fb77c937d2898149554ebe26073851bddb5a317b141cde4bb3db9da975.
+
+## L02.4j — fechamento conjunto e novo chat
+L02 experimental encerrada por decisão expressa após reconhecimento, portabilidade IPv4 em três pares e reversibilidade, aprovação dos quatro perfis permanentes e WGC5 LAB espelhado. Provisionamento/renovação independentes congelados como contingência. [Registro consolidado](L02_TRANSITION_RECORD.md), [estrutura](L02_CANONICAL_SLOTS.md), [controle físico](L02_PORTABILITY_CONTROL.md). Entradas permanentes reconciliadas; L03.1 offline próxima, L04–L06 gated. Nenhuma ação física/API/código/teste/CI neste turno. Base 22f3e3735da221fc0c0e6aecf39a76f37a4e6702c8040dd23628af3da9be6446.
