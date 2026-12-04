@@ -32,3 +32,6 @@ PASS aux capacity unknown
 PASS aux capacity exhausted
 PASS replace does not claim extra concurrent slot
 PASS unsupported mode
+
+## Reativação da referência L02.1 — L01.5.42
+L01 experimental encerrada conjuntamente; hold 422/9001 acima é histórico. L02 offline na próxima retomada, L02.2 conforme cursor. Fixture 19/19 intacta; entradas sintéticas não são fatos físicos. Reusar e revisar hipóteses à luz da sessão própria demonstrada; não concluir provisionamento aceito, chave reutilizável ou capacidade livre. Banco manual controle, papéis WGC revisáveis oportunamente. [Registro consolidado](L01_TRANSITION_RECORD.md). Nenhuma ação técnica L02 nesta atualização documental.
