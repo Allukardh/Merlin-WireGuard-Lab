@@ -29,7 +29,7 @@ func textFeature(raw json.RawMessage, classify func(string)string)string{
 }
 func describeMetadata(client string,f map[string]json.RawMessage)Metadata{
  m:=Metadata{ClientKeyShape:"unknown",NetShield:featureValue(f["NetShieldLevel"],"0","1","2"),Accelerator:boolFeature(f["SplitTCP"],false),NATPMP:boolFeature(f["PortForwarding"],false),ModerateNAT:boolFeature(f["RandomNAT"],true),NonstandardPorts:boolFeature(f["SafeMode"],true),NATCombination:"unknown"}
- if client!=""{m.ClientKeyShape="other-present";if _,e:=decodeCanonical(client,32);e==nil{m.ClientKeyShape="base64-32"}}
+ m.ClientKeyShape=clientKeyShape(client)
  present:=func(string)string{return "present"}
  m.Bouncing=textFeature(f["Bouncing"],present);m.PeerName=textFeature(f["peerName"],present)
  m.PeerIP=textFeature(f["peerIp"],func(s string)string{a,e:=netip.ParseAddr(s);if e!=nil||a.Zone()!=""||a.Is4In6(){return "invalid"};if a.Is4(){return "ipv4"};return "ipv6"})

@@ -19,4 +19,4 @@ func run(args []string,w io.Writer,observe func(string)(reconcile.Observation,re
  fmt.Fprintln(w,"Positive identity evidence only; reuse, renewal, capacity and eligibility unproven")
  return 0
 }
-func main(){os.Exit(run(os.Args[1:],os.Stdout,reconcile.RunNative))}
+func main(){if len(os.Args)>1&&os.Args[1]=="--stored-once"{os.Exit(runStored(os.Args[1:],os.Stdin,os.Stdout,reconcile.RunStored))};os.Exit(run(os.Args[1:],os.Stdout,reconcile.RunNative))}
