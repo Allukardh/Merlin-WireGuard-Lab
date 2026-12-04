@@ -63,3 +63,6 @@ Prepare baseline revision, guard/rollback, operation ID and protected local key 
 - PASS rollback confirmed
 
 Next L02.3 offline: audit official key conversion and source/licensing compatibility, design minimized read-only certificate/clientconfig contract with pagination termination/duplicate handling and sanitized output; build and test locally if available. Only then propose bounded operator approval for read-only provider inventory using existing session; no mutation, no repeat login/refresh, no L03 advancement.
+
+## L02.3n follow-up
+[Issuance prerequisites and exclusive reservation fixture](L02_ISSUANCE_PREREQUISITES.md). Local filesystem evidence, no live issuance or activation; registration and concurrent capacity remain distinct unknowns.
