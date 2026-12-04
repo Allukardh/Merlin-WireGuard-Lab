@@ -44,3 +44,6 @@ Operador requer que o futuro produto reconheça mudanças de provedor e recupera
 
 ## L02 — identidade por configuração (03/12/2026)
 Operador confirma que uma chave privada distinta por configuração é aceitável; retarget de chave entre servidores não é requisito de viabilidade. Priorizar identidade persistente compatível com WireGuard nativo e visível no inventário do painel Proton; comprovação prática pendente. Não inferir autorização de emissão, nem reutilizar chave entre servidores sem evidência. Cache-first permanece obrigatório.
+
+## L02 — capacidade habitual e revisão do universo ativo (04/12/2026)
+Operador confirma uso habitual de 5 túneis no ASUS + 1 cliente móvel independente; aceita estudar túnel auxiliar, sem autorizar sua ativação. Deseja analisar o primeiro relatório real de desempenho antes de fazer cortes regionais. Reforça geração sob demanda e evitar certificados de regiões pouco utilizadas. Não definir exclusão permanente nem tamanho de banco agora. [Evidência e pesquisa](L02_CACHE_FIRST.md). Mantém pausa física até retornar; nenhuma mudança no Nexus/MWG6.
