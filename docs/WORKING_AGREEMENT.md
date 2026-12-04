@@ -58,3 +58,7 @@ Operador rejeita abertura da frente paralela de medições neste momento; confir
 
 ## L02 — comprovação própria de portabilidade e provisionamento (04/12/2026)
 Operador determina que relatos externos sejam pistas, não prova de funcionamento do Nexus; quer experimentos próprios de provisionamento e portabilidade. Investigar vínculo da identidade criptográfica e controle de conexões, sem pressupor algoritmo de contabilização do Proton. Evitar uso simultâneo da mesma identidade e saturação; utilizar identidade descartável e controle conhecido, sem tocar WGCs de produção. [Plano de controle](L02_PORTABILITY_CONTROL.md). Escopo físico individual e pré-requisitos mantidos; sem liberar L03–L06, medições/favoritos ou mudanças de produto.
+
+
+## L02 — portabilidade complementar e proporcionalidade (04/12/2026)
+Operador esclarece: utilizar portabilidade enquanto comprovada e compatível; recorrer ao provisionamento autônomo quando necessário. Ambos complementares; não estudar algoritmo interno de contabilização, apenas respeitar limites e observar efeitos relevantes. Windows Test-Path=False e laptop na VPN do ASUS; solicita máximo trabalho offline, nenhum install ou alteração dos WGCs/Director. Sem medições paralelas, sem alterar premissa de autonomia. [Controle](L02_PORTABILITY_CONTROL.md).
