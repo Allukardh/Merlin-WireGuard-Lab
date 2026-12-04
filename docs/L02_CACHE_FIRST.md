@@ -57,3 +57,6 @@ Base f1ba625130a7e5962e20dc311f6606a859c3b1821159fa5491c2642b1774c94c. Operator 
 - PASS catalogue disappearance no deletion
 - PASS foreign record no deletion
 - PASS ordinary retention only review
+
+## L02.3j — positive match model
+[Evidence and tests](L02_INVENTORY_ONLY.md). Public-key match is identity evidence only, not cache admission; no absent/ambiguous record authorizes deletion, no real possession or current feature permission established.
