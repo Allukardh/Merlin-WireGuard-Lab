@@ -82,3 +82,6 @@ One canonical identity per WGC1–5, reuse existing principal certificates if va
 
 ## L02.4h — physical batch positive, architecture proposal pending
 [Evidence](L02_PORTABILITY_CONTROL.md): disposable identity operational at three peer/endpoint pairs and reversible, IPv4 only. Recommendation for discussion: fixed slot, versionable/replaceable credential and registered profile, independent configurable functional policy and dynamic compatible peer. Five normal identities, not immutable lifetime ceiling; preserve expiry/last known good; no automatic issue on retarget, no universal feature/identity guarantee. No role decision or implementation. Joint L02 viability/cleanup gate pending.
+
+## L02.4i — canonical roles and mirrored native LAB
+[Approved structural decision](L02_CANONICAL_SLOTS.md) supersedes preliminary five production identities and dynamic role proposal: four fixed production identities/policies, four independent LAB profile identities, one LAB active at a time. Dynamic compatible peer selection only; renewal/replacement exceptional. No automatic generation, cache admission, migration or product implementation. Measurement sharing conditional, LAB candidate does not certify production identity. Joint closure gate remains.
