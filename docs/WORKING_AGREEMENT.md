@@ -54,3 +54,7 @@ Operador reforça que o primeiro relatório de medições deve preceder decisõe
 
 ## L02 — foco exclusivo no provisionamento (04/12/2026)
 Operador rejeita abertura da frente paralela de medições neste momento; confirma autonomia integral (cenário A) como requisito. Autoriza estudo paralelo da portabilidade de identidades exclusivamente por beneficiar o provisionamento. Não converter banco manual ou autonomia parcial em arquitetura definitiva. Retarget não é requisito obrigatório se emissão integral for resolvida; sua utilidade é reduzir emissão e dependência. Medições e favoritos ficam suspensos até decisão; diretriz medir antes de emitir para seleção continua vigente posteriormente. Não amplia escopo de execução física/conta, não libera L03–L06. [Estudo](L02_PORTABILITY_RESEARCH.md).
+
+
+## L02 — comprovação própria de portabilidade e provisionamento (04/12/2026)
+Operador determina que relatos externos sejam pistas, não prova de funcionamento do Nexus; quer experimentos próprios de provisionamento e portabilidade. Investigar vínculo da identidade criptográfica e controle de conexões, sem pressupor algoritmo de contabilização do Proton. Evitar uso simultâneo da mesma identidade e saturação; utilizar identidade descartável e controle conhecido, sem tocar WGCs de produção. [Plano de controle](L02_PORTABILITY_CONTROL.md). Escopo físico individual e pré-requisitos mantidos; sem liberar L03–L06, medições/favoritos ou mudanças de produto.
