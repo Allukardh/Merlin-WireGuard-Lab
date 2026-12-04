@@ -18,3 +18,6 @@ Separate local identity matching from provider access. Current 5003 rejection on
 
 ## L02.3v — new GL.iNet community precedent
 [Router precedent and boundary](L02_ROUTER_PRECEDENT.md): author-reported live persistent registration and native switching, no supported independent identity demonstrated. No adoption or live request. ProTUN previously studied in L01.
+
+## L02.3x — portability reassessment
+[Evidence](L02_PORTABILITY_RESEARCH.md): issue 144 later positive cross-country reports clarify earlier negative evidence, not exact exit/feature or universal current proof. No measurement branch; independent provisioning/renewal remains mandatory. No new authorized interface established.
