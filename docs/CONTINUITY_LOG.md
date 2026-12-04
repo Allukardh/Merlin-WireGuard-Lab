@@ -267,3 +267,6 @@ Operator reports terminal silent after estimated interval; requested second SSH 
 
 ## L01.5.39b — scheduled read failed at body, diagnostic prepared
 Delayed execution and HTTP200 headers observed, body read/size failure ambiguous; G remains pending. Separate diagnostic binary compiled ARM64, native fixture 6/6, no cap/timeout change. [Evidence](L01_GO_LIVE_ADMISSION.md). No live call, refresh, originals or CI.
+
+## L01.5.39c / L01.5.40 — diagnostic PASS and regional audit built
+Actual later session read PASS, 2823 ID matches, 466 loads changed; prior failure not reproduced. New regional aggregate audit compiled and native offline 5/5, ARM64 pending. [Evidence](L01_GO_LIVE_ADMISSION.md). No new provider call, refresh, originals or CI.
