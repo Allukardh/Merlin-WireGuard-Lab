@@ -246,6 +246,7 @@ func duplicatePairs(sets [5][]string) int {
 }
 func preflight() {
 	fmt.Println("L03 PREFLIGHT read-only; unknown is not absent; no admission")
+	routeAudit(readNative)
 	counts, known := directorRead()
 	fmt.Printf("director_read=%t\n", known)
 	var keys, addrs, dns [5][]string
