@@ -1,0 +1,18 @@
+# L03.2c — regressão integrada e proposta de gate A
+04/12/2026 BRT. Base técnica c7645cabef61a27a69aa0a6f602bc9f5ed2d1eb48041c0e9840c9c81310a2696. Sem mudanças no código nesta rodada. Fonte exata reconstruída no container (git ls-remote falhou DNS novamente; connector forneceu árvore e conteúdo, transcrição local conferida por SHA256 Git blob: header "blob <size>\\0" + bytes). Cinco blobs coincidem integralmente:
+|Arquivo em experiments/l03/probe|SHA-256 Git blob|
+|---|---|
+|go.mod|201d633da021019d123dfb37f09161e0ce298a140ac25d8406678e4fc22f426c|
+|main.go|02e7f40959ea9fe3fdb970000b4211caf6e482b0a9cc61bb4f19e08aad46aba8|
+|main_test.go|93d5ed666bd02f88dda95aa4783406b5c5e132df8e9eb47df322f4a51eeb5e4c|
+|routes.go|985c4177c1910c899a448bd93b3549dfbe4a630142c075aae68805a4d122cc05|
+|routes_test.go|6ebd0f94d0a5dee9ec5b92cea0367e28a58572482b07fdf438e2aa291baa283b|
+## Validação executada
+Linux 6.18.64 amd64, Go1.23.2. go test -count=1 -v ./... PASS 11/11 (DirectorCounts, BindScope, Loopback4, Loopback6, Bound, Summaries, EndpointAddress, DefaultDevice, LookupRelation, ParseMark, EndpointLookupIsolation). go vet ./... PASS; go test -count=1 -race ./... PASS. CGO_ENABLED=0 go build -trimpath -o /tmp/l03-probe-amd64 . PASS. selftest tcp4/tcp6 PASS. preflight exit0, firmware/slots/Director/iptables desconhecidos no container; IPv4 única default, IPv6 não, external_admission=HOLD. bind-check wgc5 ausente IPv4/6 FAIL exit1 (negativo esperado, nenhuma conexão); modo external rejeitado exit2. Não interpretar 11 testes como homologação física; preflight exit0 indica apenas execução, não elegibilidade.
+CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags='-s -w' -o l03-probe-arm64 . PASS. file: ELF aarch64 estático stripped; 2293912 bytes. SHA256 71e7968c26b3965123df0ccdbf7703790e50a02fde23263edbcc97c7ea17dfdd. Manifesto sha256sum -c PASS, ZIP L03.2c-arm64.zip (919926 bytes) verificado sem erro, binário e manifesto fora Git, reconstruíveis pelo pin. Não executado ARM64 nem no ASUS. Nenhum CI, provider ou alteração originais. 
+## Proposta de A1 físico somente leitura (operador executa se concordar)
+Objetivo: obter estado atual, não migrar WGC5 nem restaurar WGC4 neste passo. Transferir via SFTP somente os dois arquivos extraídos para /tmp, verificar manifesto automaticamente, chmod no arquivo experimental, executar selftest (loopback somente), depois preflight. Não executar bind-check ainda; nenhum endpoint externo, credencial, serviço, firewall, Director ou NVRAM alterado. ip route get pode atualizar cache local, não envia sonda. Se manifesto/selftest falhar, parar. Nenhum segredo no Git. 
+```sh
+cd /tmp && sha256sum -c l03-probe-arm64.sha256 && chmod 700 l03-probe-arm64 && ./l03-probe-arm64 selftest && ./l03-probe-arm64 preflight
+```
+Retornar RDM privado. Preflight reporta estado agregado e unknown; não é prova de WAN ou isolamento. Confirmar pelo operador se WGC5 tem dispositivo associado, sem remover associação ou importar perfil. A2, após A1: se dados incompletos, complementar via leituras privadas delimitadas de RPDB ordenada por família, default/main e tabela WGC5, OUTPUT/firewall/DNS e interface WAN efetiva; não despejar chaves/NVRAM inteira, não publicar logs. Decisão de escopo: A1 primeiro para evitar sondar configuração ainda não reconciliada, A2 direcionada pelo resultado; nenhuma admissão positiva. WGC5 pode estar em uso no desenho histórico, identidade LAB e disponibilidade não confirmadas; WGC4 descartável/backup preservados, limpeza/restauração separada e só sob autorização. Após A1/A2, delimitar bind-check sem connect e futura sonda com evidência independente, não ativar nada por inferência. L03 permanece aberta, L04–L06 gated.
