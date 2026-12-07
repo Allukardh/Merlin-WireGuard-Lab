@@ -30,7 +30,7 @@ func externalDefault(raw string) string {
 }
 
 func captureOuter(ctx context.Context, p readPort, lookup outerPort) (outerRead, error) {
-	fail := func() (outerRead, error) { return outerRead{}, fmt.Errorf("outer route incomplete or changed") }
+	fail := func(check string) (outerRead, error) { return outerRead{}, fmt.Errorf("outer:%s", check) }
 	read := func(q readQuery) (string, bool) {
 		if ctx.Err() != nil {
 			return "", false
@@ -40,28 +40,28 @@ func captureOuter(ctx context.Context, p readPort, lookup outerPort) (outerRead,
 	}
 	client, ok := read(qClient)
 	if !ok || singleKey(client) == "" {
-		return fail()
+		return fail("client")
 	}
 	peer, ok := read(qPeers)
 	if !ok || singleKey(peer) == "" || singleKey(client) == singleKey(peer) {
-		return fail()
+		return fail("peer")
 	}
 	ep, ok := read(qEndpoints)
 	f := strings.Fields(ep)
 	if !ok || len(f) != 2 || f[0] != singleKey(peer) {
-		return fail()
+		return fail("endpoint_peer")
 	}
 	addr, e := netip.ParseAddrPort(f[1])
 	if e != nil || addr.Port() == 0 || !addr.Addr().IsGlobalUnicast() || addr.Addr().Is4In6() || addr.Addr().Zone() != "" {
-		return fail()
+		return fail("endpoint_address")
 	}
 	mark, ok := read(qMark)
 	if !ok || strings.TrimSpace(mark) != "off" {
-		return fail()
+		return fail("transport_mark")
 	}
 	addresses, ok := read(qAddresses)
 	if !ok || !dualStack(addresses) {
-		return fail()
+		return fail("addresses")
 	}
 	q := qDefault
 	if addr.Addr().Is4() {
@@ -69,28 +69,28 @@ func captureOuter(ctx context.Context, p readPort, lookup outerPort) (outerRead,
 	}
 	raw, ok := read(q)
 	if !ok {
-		return fail()
+		return fail("default_read")
 	}
 	if q == qDefault {
 		raw, ok = stableRADefault(raw)
 		if !ok {
-			return fail()
+			return fail("default_ra")
 		}
 	}
 	dev := externalDefault(raw)
 	if dev == "" {
-		return fail()
+		return fail("default_device")
 	}
 	result := lookup(ctx, addr.Addr())
 	r := readTargetLookup(result, 0, dev, addr.Addr())
 	if r.outcome != routeWAN || r.device != dev || ctx.Err() != nil {
-		return fail()
+		return fail("lookup")
 	}
 	// The encrypted transport must not select the tunnel's internal address.
 	for _, v := range strings.Fields(addresses) {
 		p, e := netip.ParsePrefix(v)
 		if e != nil || p.Addr() == r.source {
-			return fail()
+			return fail("source")
 		}
 	}
 	// Do not join evidence from a changed endpoint/peer/transport mark.
@@ -100,7 +100,7 @@ func captureOuter(ctx context.Context, p readPort, lookup outerPort) (outerRead,
 	}{{qClient, client}, {qPeers, peer}, {qEndpoints, ep}, {qMark, mark}, {qAddresses, addresses}} {
 		got, ok := read(v.q)
 		if !ok || got != v.raw {
-			return fail()
+			return fail("changed_" + queryName(v.q))
 		}
 	}
 	end, ok := read(q)
@@ -108,7 +108,7 @@ func captureOuter(ctx context.Context, p readPort, lookup outerPort) (outerRead,
 		end, ok = stableRADefault(end)
 	}
 	if !ok || end != raw {
-		return fail()
+		return fail("default_drift")
 	}
 	return outerRead{ep, addresses, raw, result.out, peer, client, r.source, dev, addr.Addr().BitLen()}, nil
 }
@@ -156,8 +156,11 @@ func readFull(ctx context.Context, p readPort, lookup outerPort) error {
 		return e
 	}
 	b, e := captureOuter(ctx, p, lookup)
-	if e != nil || a != b || ctx.Err() != nil {
-		return fmt.Errorf("outer route changed or incomplete")
+	if e != nil {
+		return e
+	}
+	if a != b || ctx.Err() != nil {
+		return fmt.Errorf("outer:snapshot_drift")
 	}
 	return nil
 }

@@ -144,8 +144,8 @@ type inventoryRead struct {
 
 func inventory(ctx context.Context, p readPort) (inventoryRead, error) {
 	var digest [32]byte
-	fail := func() (inventoryRead, error) {
-		return inventoryRead{}, fmt.Errorf("inventory incomplete or incompatible")
+	fail := func(check string) (inventoryRead, error) {
+		return inventoryRead{}, fmt.Errorf("inventory:%s", check)
 	}
 	h := sha256.New()
 	read := func(q readQuery) (string, bool) {
@@ -163,40 +163,40 @@ func inventory(ctx context.Context, p readPort) (inventoryRead, error) {
 	keys, ok := read(qSlotKeys)
 	keyMap, valid := slotValues(keys, true)
 	if !ok || !valid {
-		return fail()
+		return fail("slot_keys")
 	}
 	marks, ok := read(qSlotMarks)
 	if _, valid := slotValues(marks, false); !ok || !valid {
-		return fail()
+		return fail("slot_marks")
 	}
 	addresses, ok := read(qAddresses)
 	if !ok || !dualStack(addresses) {
-		return fail()
+		return fail("wgc5_addresses")
 	}
 	director, ok := read(qDirector)
 	if !ok || !directorFree(director) {
-		return fail()
+		return fail("director")
 	}
 	for _, family := range []struct{ tables, first, last readQuery }{{qTables4, qFilter4, qSecurity4}, {qTables6, qFilter6, qSecurity6}} {
 		raw, ok := read(family.tables)
 		security, valid := loadedTables(raw)
 		if !ok || !valid {
-			return fail()
+			return fail("loaded_" + queryName(family.tables))
 		}
 		for q := family.first; q <= family.last; q++ {
 			if q == family.last && !security {
 				continue
 			}
 			if _, ok := read(q); !ok {
-				return fail()
+				return fail("listing_" + queryName(q))
 			}
 		}
 		if after, ok := read(family.tables); !ok || after != raw {
-			return fail()
+			return fail("changed_" + queryName(family.tables))
 		}
 	}
 	if _, ok := read(qRules4); !ok {
-		return fail()
+		return fail("rpdb4_read")
 	}
 	copy(digest[:], h.Sum(nil))
 	return inventoryRead{digest, keyMap["wgc5"]}, nil
@@ -232,8 +232,11 @@ func readExtended(ctx context.Context, p readPort) error {
 		return e
 	}
 	b, e := inventory(ctx, p)
-	if e != nil || a != b || ctx.Err() != nil {
-		return fmt.Errorf("inventory changed or incomplete")
+	if e != nil {
+		return e
+	}
+	if a != b || ctx.Err() != nil {
+		return fmt.Errorf("inventory:snapshot_drift")
 	}
 	return nil
 }
