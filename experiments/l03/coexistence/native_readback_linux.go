@@ -5,24 +5,66 @@ package coexistence
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"io"
+	"net"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"sort"
+	"strings"
+	"syscall"
 	"time"
 )
 
-// Fixed-path, bounded read adapter; not wired to a CLI or a writer.
+// Fixed-path, bounded read adapter; not wired to a writer.
 func nativeRead(ctx context.Context, q readQuery) routeResult {
 	bad := routeResult{code: -1}
 	if ctx.Err() != nil {
 		return bad
 	}
 	switch q {
-	case qBoot, qIndex:
+	case qAddresses:
+		iface, e := net.InterfaceByName("wgc5")
+		if e != nil || iface.Flags&net.FlagUp == 0 {
+			return bad
+		}
+		addrs, e := iface.Addrs()
+		if e != nil || len(addrs) > 64 {
+			return bad
+		}
+		var rows []string
+		for _, a := range addrs {
+			rows = append(rows, a.String())
+		}
+		sort.Strings(rows)
+		return routeResult{0, strings.Join(rows, "\n") + "\n", ""}
+	case qDirector:
+		fd, e := syscall.Open("/jffs/openvpn/vpndirector_rulelist", syscall.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_CLOEXEC, 0)
+		if e != nil {
+			return bad
+		}
+		f := os.NewFile(uintptr(fd), "director")
+		defer f.Close()
+		st, e := f.Stat()
+		if e != nil || !st.Mode().IsRegular() || st.Size() > 256<<10 {
+			return bad
+		}
+		b, e := io.ReadAll(io.LimitReader(f, (256<<10)+1))
+		if e != nil || len(b) > 256<<10 {
+			return bad
+		}
+		return routeResult{0, string(b), ""}
+	case qBoot, qIndex, qTables4, qTables6:
 		path := "/proc/sys/kernel/random/boot_id"
 		if q == qIndex {
 			path = "/sys/class/net/wgc5/ifindex"
+		}
+		if q == qTables4 {
+			path = "/proc/net/ip_tables_names"
+		}
+		if q == qTables6 {
+			path = "/proc/net/ip6_tables_names"
 		}
 		f, e := os.Open(path)
 		if e != nil {
@@ -38,6 +80,41 @@ func nativeRead(ctx context.Context, q readQuery) routeResult {
 	var name string
 	var args []string
 	switch q {
+	case qSlotKeys, qSlotMarks:
+		name = "wg"
+		field := "public-key"
+		if q == qSlotMarks {
+			field = "fwmark"
+		}
+		args = []string{"show", "all", field}
+	case qRules4:
+		name = "ip"
+		args = []string{"-4", "rule", "show"}
+	case qFilter4, qNat4, qMangle4, qRaw4, qSecurity4, qFilter6, qNat6, qMangle6, qRaw6, qSecurity6:
+		name, first := "iptables", qFilter4
+		if q >= qFilter6 {
+			name, first = "ip6tables", qFilter6
+		}
+		table := []string{"filter", "nat", "mangle", "raw", "security"}[q-first]
+		// Recheck table availability immediately before any listing.
+		// A concurrent unload can still race this read.
+		inv := qTables4
+		if q >= qFilter6 {
+			inv = qTables6
+		}
+		r := nativeRead(ctx, inv)
+		if r.code != 0 || r.err != "" {
+			return bad
+		}
+		loaded := false
+		for _, v := range strings.Fields(r.out) {
+			loaded = loaded || v == table
+		}
+		if !loaded {
+			return bad
+		}
+		args = []string{"-t", table, "-S"}
+		return runRead(ctx, name, args)
 	case qRules:
 		name = "ip"
 		args = []string{"-6", "rule", "show"}
@@ -74,6 +151,11 @@ func nativeRead(ctx context.Context, q readQuery) routeResult {
 	default:
 		return bad
 	}
+	return runRead(ctx, name, args)
+}
+
+func runRead(ctx context.Context, name string, args []string) routeResult {
+	bad := routeResult{code: -1}
 	path := ""
 	for _, dir := range []string{"/usr/sbin", "/usr/bin", "/sbin", "/bin"} {
 		p := filepath.Join(dir, name)
@@ -122,4 +204,13 @@ func (b *readBuffer) Write(p []byte) (int, error) {
 		return len(p), nil
 	}
 	return b.buf.Write(p)
+}
+
+// AuditReadOnly reports only success or a sanitized reason. No identity,
+// address, hash or raw firewall listing is returned.
+func AuditReadOnly(ctx context.Context) error {
+	if e := readExtended(ctx, nativeRead); e != nil {
+		return fmt.Errorf("read-only audit HOLD: %w", e)
+	}
+	return nil
 }
