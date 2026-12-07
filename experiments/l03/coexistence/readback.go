@@ -18,13 +18,36 @@ type routeResult struct {
 }
 
 type lookupRead struct {
-	outcome routeOutcome
-	device  string
-	source  netip.Addr
+	outcome      routeOutcome
+	device       string
+	source       netip.Addr
+	markReported bool // explicit token, never inferred from the request
 }
 
 func readLookup(r routeResult, mark uint32, defaultDev string) lookupRead {
 	return readTargetLookup(r, mark, defaultDev, netip.MustParseAddr(pilotTarget))
+}
+
+// readBaselineMarkedLookup is ONLY for the pre-overlay baseline. Merlin's
+// observed IPv6 route-get output omits the mark even when requested. Accept
+// that presentation only when the successful result is byte-identical to
+// the independently queried unmarked route and selects the default device.
+// The strict parser remains unchanged for future active-path proof.
+func readBaselineMarkedLookup(r, ordinary routeResult, mark uint32, defaultDev string) lookupRead {
+	if mark != 0x40000000 && mark != 0x40000001 {
+		return lookupRead{}
+	}
+	if got := readLookup(r, mark, defaultDev); got.outcome != routeUnknown {
+		return got
+	}
+	if r.code != 0 || r.err != "" || r != ordinary {
+		return lookupRead{}
+	}
+	got := readLookup(r, 0, defaultDev)
+	if got.outcome != routeWAN || got.markReported {
+		return lookupRead{}
+	}
+	return got // requested mark was not reported; no proof of its effect
 }
 
 func readTargetLookup(r routeResult, mark uint32, defaultDev string, target netip.Addr) lookupRead {
@@ -77,6 +100,7 @@ func readTargetLookup(r routeResult, mark uint32, defaultDev string, target neti
 			if e != nil || uint32(n) != mark {
 				return bad
 			}
+			result.markReported = true
 		case "metric", "uid", "mtu":
 			if _, e := strconv.ParseUint(v, 10, 32); e != nil {
 				return bad

@@ -18,7 +18,7 @@ func run(args []string, out io.Writer, audit func(context.Context) error) int {
 		fmt.Fprintln(out, "usage: l03-audit audit")
 		return 2
 	}
-	fmt.Fprintf(out, "L03 B6b.3 READ ONLY arch=%s\n", runtime.GOARCH)
+	fmt.Fprintf(out, "L03 B6b.6 READ ONLY arch=%s\n", runtime.GOARCH)
 	if e := audit(context.Background()); e != nil {
 		// The production audit returns only fixed, sanitized check labels.
 		fmt.Fprintf(out, "audit=HOLD check=%s\n", e)

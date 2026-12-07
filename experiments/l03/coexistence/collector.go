@@ -151,9 +151,10 @@ func readBaseline(ctx context.Context, p readPort) (baselineRead, error) {
 		if dev == "" || dev == "lo" || strings.HasPrefix(dev, "wgc") || strings.HasPrefix(dev, "tun") || strings.HasPrefix(dev, "ovpn") {
 			return fail("default6")
 		}
-		ordinary := readLookup(p(ctx, qOrdinary), 0, dev)
-		base := readLookup(p(ctx, qBase), 0x40000000, dev)
-		variant := readLookup(p(ctx, qVariant), 0x40000001, dev)
+		ordinaryRaw := p(ctx, qOrdinary)
+		ordinary := readLookup(ordinaryRaw, 0, dev)
+		base := readBaselineMarkedLookup(p(ctx, qBase), ordinaryRaw, 0x40000000, dev)
+		variant := readBaselineMarkedLookup(p(ctx, qVariant), ordinaryRaw, 0x40000001, dev)
 		bound := readLookup(p(ctx, qBound), 0x40000000, dev)
 		if ctx.Err() != nil {
 			return fail("deadline")
@@ -177,7 +178,7 @@ func readBaseline(ctx context.Context, p readPort) (baselineRead, error) {
 			fmt.Fprintf(h, "%d:%d:", q, len(raws[q]))
 			h.Write([]byte(raws[q]))
 		}
-		fmt.Fprintf(h, "%s:%s:%d", ordinary.device, ordinary.source, bound.outcome)
+		fmt.Fprintf(h, "%s:%s:%d:%t:%t", ordinary.device, ordinary.source, bound.outcome, base.markReported, variant.markReported)
 		var digest [32]byte
 		copy(digest[:], h.Sum(nil))
 		return baselineRead{digest, uint32(idx), ordinary.outcome, base.outcome, variant.outcome, bound.outcome}, nil
