@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"net/netip"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -87,6 +88,9 @@ func nativeRead(ctx context.Context, q readQuery) routeResult {
 			field = "fwmark"
 		}
 		args = []string{"show", "all", field}
+	case qDefault4:
+		name = "ip"
+		args = []string{"-4", "route", "show", "table", "main", "default"}
 	case qRules4:
 		name = "ip"
 		args = []string{"-4", "rule", "show"}
@@ -209,8 +213,21 @@ func (b *readBuffer) Write(p []byte) (int, error) {
 // AuditReadOnly reports only success or a sanitized reason. No identity,
 // address, hash or raw firewall listing is returned.
 func AuditReadOnly(ctx context.Context) error {
-	if e := readExtended(ctx, nativeRead); e != nil {
+	if e := readFull(ctx, nativeRead, nativeOuter); e != nil {
 		return fmt.Errorf("read-only audit HOLD: %w", e)
 	}
 	return nil
+}
+
+// Only numeric endpoints independently read from the current WGC5 peer are
+// supplied by readFull. No general command or DNS/network dial is exposed.
+func nativeOuter(ctx context.Context, addr netip.Addr) routeResult {
+	if ctx.Err() != nil || !addr.IsGlobalUnicast() || addr.Is4In6() || addr.Zone() != "" {
+		return routeResult{code: -1}
+	}
+	family := "-6"
+	if addr.Is4() {
+		family = "-4"
+	}
+	return runRead(ctx, "ip", []string{family, "route", "get", addr.String(), "mark", "0"})
 }

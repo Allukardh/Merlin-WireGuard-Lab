@@ -24,7 +24,14 @@ type lookupRead struct {
 }
 
 func readLookup(r routeResult, mark uint32, defaultDev string) lookupRead {
+	return readTargetLookup(r, mark, defaultDev, netip.MustParseAddr(pilotTarget))
+}
+
+func readTargetLookup(r routeResult, mark uint32, defaultDev string, target netip.Addr) lookupRead {
 	var bad lookupRead
+	if !target.IsGlobalUnicast() || target.Is4In6() || target.Zone() != "" {
+		return bad
+	}
 	if r.code == 2 && r.out == "" && strings.TrimSpace(r.err) == "RTNETLINK answers: Permission denied" {
 		return lookupRead{outcome: routeProhibited}
 	}
@@ -36,7 +43,7 @@ func readLookup(r routeResult, mark uint32, defaultDev string) lookupRead {
 		return bad
 	}
 	f := strings.Fields(rows[0])
-	if len(f) < 5 || f[0] != pilotTarget {
+	if len(f) < 5 || f[0] != target.String() {
 		return bad
 	}
 	var result lookupRead
@@ -53,7 +60,7 @@ func readLookup(r routeResult, mark uint32, defaultDev string) lookupRead {
 			result.device = v
 		case "src", "via", "from":
 			a, e := netip.ParseAddr(v)
-			if e != nil || !a.Is6() || a.Is4In6() || a.Zone() != "" {
+			if e != nil || a.BitLen() != target.BitLen() || a.Is4In6() || a.Zone() != "" {
 				return bad
 			}
 			if k == "src" {
