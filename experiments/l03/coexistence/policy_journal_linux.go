@@ -25,12 +25,18 @@ var errPolicyJournal = errors.New("policy journal HOLD")
 // corruption, not a malicious privileged writer. No keys or raw routes stored.
 func encodePolicyJournal(r policyRecord) string {
 	body := fmt.Sprintf("l03-policy-only-v1\nwgc5\n%s\n%s\n%d\n%x\n%x\n%d\n%t\n", pilotTarget, r.boot, r.index, r.baseline, r.invariant, r.completed, r.pending)
+	if r.recovering {
+		body = strings.Replace(body, "l03-policy-only-v1", "l03-policy-only-v2", 1)
+		body += fmt.Sprintf("%d\n%t\n", r.remaining, r.deleting)
+	}
 	return fmt.Sprintf("%s%x\n", body, sha256.Sum256([]byte(body)))
 }
 
 func decodePolicyJournal(raw string) (*policyRecord, error) {
 	f := strings.Split(raw, "\n")
-	if len(raw) > 512 || len(f) != 11 || f[0] != "l03-policy-only-v1" || f[1] != "wgc5" || f[2] != pilotTarget {
+	v1 := len(f) == 11 && f[0] == "l03-policy-only-v1"
+	v2 := len(f) == 13 && f[0] == "l03-policy-only-v2"
+	if len(raw) > 512 || (!v1 && !v2) || f[1] != "wgc5" || f[2] != pilotTarget {
 		return nil, errPolicyJournal
 	}
 	idx, e1 := strconv.ParseUint(f[4], 10, 32)
@@ -44,23 +50,34 @@ func decodePolicyJournal(raw string) (*policyRecord, error) {
 	r := policyRecord{boot: f[3], index: uint32(idx), completed: uint8(n), pending: pending}
 	copy(r.baseline[:], base)
 	copy(r.invariant[:], inv)
+	if v2 {
+		remaining, e1 := strconv.ParseUint(f[9], 10, 8)
+		deleting, e2 := strconv.ParseBool(f[10])
+		if e1 != nil || e2 != nil {
+			return nil, errPolicyJournal
+		}
+		r.recovering, r.remaining, r.deleting = true, uint8(remaining), deleting
+	}
 	if !r.valid() || encodePolicyJournal(r) != raw {
 		return nil, errPolicyJournal
 	}
 	return &r, nil
 }
 
-// This store persists only the normal forward sequence. Recovery needs its
-// own explicit recorded transitions; a completed record is never cleared.
+// A v1 forward record can transition once to v2 cleanup. The original
+// forward intent is retained; neither terminal record can be cleared.
 func legalJournalChange(old, next *policyRecord) bool {
 	if next == nil || !next.valid() {
 		return false
 	}
 	if old == nil {
-		return next.completed == 0 && !next.pending
+		return next.completed == 0 && !next.pending && !next.recovering
 	}
 	if !old.valid() || old.boot != next.boot || old.index != next.index || old.baseline != next.baseline || old.invariant != next.invariant {
 		return false
+	}
+	if old.recovering || next.recovering {
+		return legalRecoveryChange(*old, *next)
 	}
 	if old.pending {
 		return !next.pending && next.completed == old.completed+1
@@ -75,6 +92,7 @@ func legalJournalChange(old, next *policyRecord) bool {
 type policyJournal struct {
 	dir, lock *os.File
 	poisoned  bool
+	fault     func(journalWritePoint) error // offline failure injection; nil in normal use
 }
 
 func privateStat(st *syscall.Stat_t, kind, perm uint32) bool {
@@ -181,6 +199,24 @@ func (j *policyJournal) replace(old, next *policyRecord) error {
 	}
 	return nil
 }
+
+// Fixed boundaries model an uncertain I/O return, not sudden power loss.
+type journalWritePoint uint8
+
+const (
+	beforeTempSync journalWritePoint = iota + 1
+	beforeRename
+	afterRename
+	afterDirectorySync
+)
+
+func (j *policyJournal) failAt(point journalWritePoint) error {
+	if j.fault != nil {
+		return j.fault(point)
+	}
+	return nil
+}
+
 func (j *policyJournal) write(raw string) error {
 	if !j.active() {
 		return errPolicyJournal
@@ -205,6 +241,9 @@ func (j *policyJournal) write(raw string) error {
 	if e != nil || n != len(raw) {
 		return errPolicyJournal
 	}
+	if e = j.failAt(beforeTempSync); e != nil {
+		return e
+	}
 	if e = f.Sync(); e != nil {
 		return e
 	}
@@ -214,8 +253,17 @@ func (j *policyJournal) write(raw string) error {
 	if !j.active() {
 		return errPolicyJournal
 	}
+	if e = j.failAt(beforeRename); e != nil {
+		return e
+	}
 	if e = syscall.Renameat(d, name, d, policyJournalName); e != nil {
 		return e
 	}
-	return j.dir.Sync()
+	if e = j.failAt(afterRename); e != nil {
+		return e
+	}
+	if e = j.dir.Sync(); e != nil {
+		return e
+	}
+	return j.failAt(afterDirectorySync)
 }

@@ -14,6 +14,9 @@ type policyRecord struct {
 	baseline, invariant [32]byte
 	completed           uint8
 	pending             bool
+	recovering          bool
+	remaining           uint8
+	deleting            bool
 }
 
 func newPolicyRecord(b policyObservation) (policyRecord, bool) {
@@ -23,13 +26,19 @@ func newPolicyRecord(b policyObservation) (policyRecord, bool) {
 	return policyRecord{boot: b.boot, index: b.index, baseline: sha256.Sum256([]byte(b.rules)), invariant: b.invariant}, true
 }
 func (r policyRecord) valid() bool {
-	return bootValid(r.boot) && r.index != 0 && r.baseline != ([32]byte{}) && r.invariant != ([32]byte{}) && r.completed <= 6 && (!r.pending || r.completed < 6)
+	if !bootValid(r.boot) || r.index == 0 || r.baseline == ([32]byte{}) || r.invariant == ([32]byte{}) || r.completed > 6 || r.pending && r.completed == 6 {
+		return false
+	}
+	if !r.recovering {
+		return r.remaining == 0 && !r.deleting
+	}
+	return r.completed < 6 && r.remaining <= ownedCount(r.completed) && (!r.deleting || r.remaining > 0)
 }
 func (r policyRecord) matchesBaseline(b policyObservation) bool {
 	return r.valid() && r.boot == b.boot && r.index == b.index && r.invariant == b.invariant && r.baseline == sha256.Sum256([]byte(b.rules)) && b.matches(b, RPDBAbsent)
 }
 func (r policyRecord) begin() (policyRecord, bool) {
-	if !r.valid() || r.pending || r.completed == 6 {
+	if !r.valid() || r.recovering || r.pending || r.completed == 6 {
 		return policyRecord{}, false
 	}
 	r.pending = true
@@ -39,7 +48,7 @@ func (r policyRecord) begin() (policyRecord, bool) {
 // The caller must supply an independently confirmed mutation acknowledgement
 // and readback, and durably persist the result. This is only the state transition.
 func (r policyRecord) confirm(acknowledged bool, b, o policyObservation) (policyRecord, bool) {
-	if !r.matchesBaseline(b) || !r.pending || !acknowledged || !o.matches(b, policySteps()[r.completed].after) {
+	if !r.matchesBaseline(b) || r.recovering || !r.pending || !acknowledged || !o.matches(b, policySteps()[r.completed].after) {
 		return policyRecord{}, false
 	}
 	r.completed++
@@ -54,7 +63,7 @@ func (r policyRecord) confirm(acknowledged bool, b, o policyObservation) (policy
 // these fixture premises are not supplied by the B6 audit.
 func planPolicyCleanup(r policyRecord, b, o policyObservation, exclusiveNoSocket bool) ([]policyOp, error) {
 	hold := fmt.Errorf("policy recovery HOLD")
-	if !exclusiveNoSocket || !r.matchesBaseline(b) {
+	if !exclusiveNoSocket || r.recovering || !r.matchesBaseline(b) {
 		return nil, hold
 	}
 	phase := RPDBAbsent
