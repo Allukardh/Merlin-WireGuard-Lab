@@ -156,32 +156,39 @@ func (j *policyJournal) active() bool {
 	now, e := journalFileStat(f)
 	return e == nil && st.Dev == now.Dev && st.Ino == now.Ino
 }
-func (j *policyJournal) load() (*policyRecord, error) {
+func (j *policyJournal) readRaw(limit int64) (string, bool, error) {
 	if !j.active() {
-		return nil, errPolicyJournal
+		return "", false, errPolicyJournal
 	}
 	fd, e := syscall.Openat(int(j.dir.Fd()), policyJournalName, syscall.O_RDONLY|syscall.O_NOFOLLOW|syscall.O_NONBLOCK|syscall.O_CLOEXEC, 0)
 	if errors.Is(e, syscall.ENOENT) {
-		return nil, nil
+		return "", false, nil
 	}
 	if e != nil {
-		return nil, errPolicyJournal
+		return "", false, errPolicyJournal
 	}
 	f := os.NewFile(uintptr(fd), "policy-record")
 	defer f.Close()
 	a, e := journalFileStat(f)
-	if e != nil || a.Size > 512 {
-		return nil, errPolicyJournal
+	if e != nil || a.Size > limit {
+		return "", false, errPolicyJournal
 	}
-	raw, e := io.ReadAll(io.LimitReader(f, 513))
-	if e != nil || len(raw) > 512 {
-		return nil, errPolicyJournal
+	raw, e := io.ReadAll(io.LimitReader(f, limit+1))
+	if e != nil || int64(len(raw)) > limit {
+		return "", false, errPolicyJournal
 	}
 	b, e := journalFileStat(f)
 	if e != nil || a.Dev != b.Dev || a.Ino != b.Ino || a.Size != b.Size || a.Mtim != b.Mtim || a.Ctim != b.Ctim || int64(len(raw)) != b.Size || !j.active() {
-		return nil, errPolicyJournal
+		return "", false, errPolicyJournal
 	}
-	return decodePolicyJournal(string(raw))
+	return string(raw), true, nil
+}
+func (j *policyJournal) load() (*policyRecord, error) {
+	raw, present, e := j.readRaw(512)
+	if e != nil || !present {
+		return nil, e
+	}
+	return decodePolicyJournal(raw)
 }
 func (j *policyJournal) replace(old, next *policyRecord) error {
 	if !legalJournalChange(old, next) {
