@@ -40,7 +40,14 @@ func observePolicyPair(ctx context.Context, p policyReadScope) (policyObservatio
 	return a, nil
 }
 
-func currentPolicyRecord(j *policyJournal, r policyRecord) bool {
+// The driver reuses one transition engine for the historical fixture store
+// and the reference-bound store. No native implementation is connected.
+type policyStateStore interface {
+	load() (*policyRecord, error)
+	replace(*policyRecord, *policyRecord) error
+}
+
+func currentPolicyRecord(j policyStateStore, r policyRecord) bool {
 	cur, e := j.load()
 	return e == nil && cur != nil && *cur == r
 }
@@ -53,7 +60,7 @@ func expectPolicy(ctx context.Context, p policyReadScope, b policyObservation, p
 // b must be the independently captured pre-overlay baseline; the caller must
 // preserve it privately for recovery. A projected live listing or a matching
 // digest alone must not be substituted. Any uncertainty stops this invocation.
-func runPolicyOnly(ctx context.Context, j *policyJournal, p policyCyclePort, b policyObservation) error {
+func runPolicyOnly(ctx context.Context, j policyStateStore, p policyCyclePort, b policyObservation) error {
 	r, ok := newPolicyRecord(b)
 	if !ok || j == nil || !expectPolicy(ctx, p, b, RPDBAbsent) || j.replace(nil, &r) != nil {
 		return errPolicyJournal
@@ -98,7 +105,7 @@ func runPolicyOnly(ctx context.Context, j *policyJournal, p policyCyclePort, b p
 // add present on its after-side is not ours to adopt. For a previously owned
 // delete with durable intent, either exact side is valid: apply on before,
 // commit without a second deletion on after. Drift or loss of scope is HOLD.
-func recoverPolicyOnly(ctx context.Context, j *policyJournal, p policyRemovePort, b policyObservation) error {
+func recoverPolicyOnly(ctx context.Context, j policyStateStore, p policyRemovePort, b policyObservation) error {
 	if j == nil {
 		return errPolicyJournal
 	}
