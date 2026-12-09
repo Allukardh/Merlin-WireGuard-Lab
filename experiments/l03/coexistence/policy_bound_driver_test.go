@@ -49,6 +49,16 @@ func (p *boundDriverFixture) observeScoped(ctx context.Context) (scopedPhaseRead
 		return r
 	}, envOuter, envWAN)
 }
+
+// Keep the adversarial domains independently injectable in the fixture.
+func (p *boundDriverFixture) observeBound(ctx context.Context) (scopedPhaseRead, policyObservation, error) {
+	a, e := p.observeScoped(ctx)
+	if e != nil {
+		return scopedPhaseRead{}, policyObservation{}, e
+	}
+	b, e := p.observe(ctx)
+	return a, b, e
+}
 func boundRun(dir string, p *boundDriverFixture, fault func(journalWritePoint) error) error {
 	return withPolicyJournal(dir, func(j *policyJournal) error { j.fault = fault; return runBoundPolicyOnly(context.Background(), j, p) })
 }

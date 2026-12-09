@@ -4,13 +4,12 @@ package coexistence
 
 import "context"
 
-// Scope is an external operational precondition, not a result of the route
-// reads. Two independent observation domains must agree on shared fields.
-// The B5 invariant still needs its own producer. No native implementation,
-// scope grant, socket capability or arbitrary command port is supplied here.
+// Scope is an external operational precondition, not a result of route
+// reads. Two observation domains from fresh evidence must agree on shared
+// fields. No native scope grant, socket or arbitrary command port.
 type boundReadScope interface {
-	policyReadScope
-	observeScoped(context.Context) (scopedPhaseRead, error)
+	policyScopeCheck
+	observeBound(context.Context) (scopedPhaseRead, policyObservation, error)
 }
 type boundRemovePort interface {
 	boundReadScope
@@ -33,12 +32,8 @@ func readBoundPair(ctx context.Context, p boundReadScope) (scopedPhaseRead, poli
 	if !scopeOK(ctx, p) {
 		return fail()
 	}
-	a, e := p.observeScoped(ctx)
-	if e != nil || !validScopedPhase(a) || !scopeOK(ctx, p) {
-		return fail()
-	}
-	b, e := p.observe(ctx)
-	if e != nil || b.invariant == ([32]byte{}) || b != sharedPolicyFields(a, b.invariant) || !scopeOK(ctx, p) {
+	a, b, e := p.observeBound(ctx)
+	if e != nil || !validScopedPhase(a) || b.invariant == ([32]byte{}) || b != sharedPolicyFields(a, b.invariant) || !scopeOK(ctx, p) {
 		return fail()
 	}
 	return a, b, nil
@@ -135,7 +130,7 @@ func recoverBoundPolicyOnly(ctx context.Context, j *policyJournal, p boundRemove
 		return errPolicyJournal
 	}
 	// Historical baseline only; actual observations must come independently
-	// from both read ports, including the fresh B5 invariant.
+	// from the fresh capture, including the B5 invariant.
 	b := sharedPolicyFields(cur.ref.original, cur.state.invariant)
 	return recoverPolicyOnly(ctx, boundStateStore{j, cur.ref}, boundCheckedRemove{boundCheckedRead{p, cur.ref}, p}, b)
 }

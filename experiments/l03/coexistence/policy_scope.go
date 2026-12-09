@@ -118,12 +118,12 @@ type scopedPhaseRead struct{ phaseEnvironmentRead }
 // Apply the same bounded scope checks in every phase, including recovery.
 // This evidence is intentionally separate from policyObservation: the
 // structural digest is not the B5 invariant and scope is not exclusive.
-func observeScopedPhase(ctx context.Context, p readPort, outer outerPort, wan phaseWANRead) (scopedPhaseRead, error) {
+func observeScopedEvidence(ctx context.Context, p readPort, outer outerPort, wan phaseWANRead) (phaseEvidence, error) {
 	if p == nil {
-		return scopedPhaseRead{}, fmt.Errorf("policy_scope:reader")
+		return phaseEvidence{}, fmt.Errorf("policy_scope:reader")
 	}
 	rejected := ""
-	o, e := observePhaseEnvironment(ctx, func(ctx context.Context, q readQuery) routeResult {
+	o, e := observePhaseEvidence(ctx, func(ctx context.Context, q readQuery) routeResult {
 		r := p(ctx, q)
 		if !policyOnlyCheck(q, r) {
 			if rejected == "" {
@@ -134,12 +134,17 @@ func observeScopedPhase(ctx context.Context, p readPort, outer outerPort, wan ph
 		return r
 	}, outer, wan)
 	if rejected != "" {
-		return scopedPhaseRead{}, fmt.Errorf("policy_scope:%s", rejected)
+		return phaseEvidence{}, fmt.Errorf("policy_scope:%s", rejected)
 	}
 	if e != nil {
-		return scopedPhaseRead{}, e
+		return phaseEvidence{}, e
 	}
-	return scopedPhaseRead{o}, nil
+	return o, nil
+}
+
+func observeScopedPhase(ctx context.Context, p readPort, outer outerPort, wan phaseWANRead) (scopedPhaseRead, error) {
+	o, e := observeScopedEvidence(ctx, p, outer, wan)
+	return scopedPhaseRead{o.environment}, e
 }
 
 func observePolicyBaseline(ctx context.Context, p readPort, outer outerPort, wan phaseWANRead) error {

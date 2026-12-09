@@ -8,8 +8,11 @@ import "context"
 // command capability. Scope must independently establish reservation of the
 // two marks, the pilot cell and exclusive no-socket execution. The existing
 // read-only audit does NOT supply that evidence. No native implementation.
-type policyReadScope interface {
+type policyScopeCheck interface {
 	checkScope(context.Context) error
+}
+type policyReadScope interface {
+	policyScopeCheck
 	observe(context.Context) (policyObservation, error)
 }
 type policyRemovePort interface {
@@ -21,7 +24,7 @@ type policyCyclePort interface {
 	add(context.Context, policyOp) error
 }
 
-func scopeOK(ctx context.Context, p policyReadScope) bool {
+func scopeOK(ctx context.Context, p policyScopeCheck) bool {
 	return p != nil && ctx.Err() == nil && p.checkScope(ctx) == nil && ctx.Err() == nil
 }
 
