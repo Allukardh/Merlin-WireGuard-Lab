@@ -17,6 +17,8 @@ type phaseWANRead func(context.Context) (phaseWAN, error)
 // a durable receipt, or authority to install/remove any rule.
 type phaseEnvironmentRead struct {
 	structural [32]byte
+	boot       string
+	index      uint32
 	routes     phaseRouteRead
 	rawRules   string
 	lookups    [4]routeResult
@@ -175,7 +177,7 @@ func capturePhaseEnvironment(ctx context.Context, p readPort, outerLookup outerP
 	}
 	var digest [32]byte
 	copy(digest[:], h.Sum(nil))
-	return phaseEnvironmentRead{digest, routes, before, [4]routeResult{in.ordinary, in.base, in.variant, in.bound}}, nil
+	return phaseEnvironmentRead{structural: digest, boot: strings.TrimSpace(boot), index: uint32(idx), routes: routes, rawRules: before, lookups: [4]routeResult{in.ordinary, in.base, in.variant, in.bound}}, nil
 }
 
 // Two full observations, including current phase, must agree. Bounded for

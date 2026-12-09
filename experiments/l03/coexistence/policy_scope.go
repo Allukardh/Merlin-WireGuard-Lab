@@ -111,9 +111,16 @@ func policyOnlyCheck(q readQuery, r routeResult) bool {
 	return true
 }
 
-func observePolicyBaseline(ctx context.Context, p readPort, outer outerPort, wan phaseWANRead) error {
+// A separate private evidence type avoids accidentally passing an unscoped
+// phase capture to baseline comparison. It is not an exclusion grant.
+type scopedPhaseRead struct{ phaseEnvironmentRead }
+
+// Apply the same bounded scope checks in every phase, including recovery.
+// This evidence is intentionally separate from policyObservation: the
+// structural digest is not the B5 invariant and scope is not exclusive.
+func observeScopedPhase(ctx context.Context, p readPort, outer outerPort, wan phaseWANRead) (scopedPhaseRead, error) {
 	if p == nil {
-		return fmt.Errorf("policy_scope:reader")
+		return scopedPhaseRead{}, fmt.Errorf("policy_scope:reader")
 	}
 	rejected := ""
 	o, e := observePhaseEnvironment(ctx, func(ctx context.Context, q readQuery) routeResult {
@@ -127,8 +134,16 @@ func observePolicyBaseline(ctx context.Context, p readPort, outer outerPort, wan
 		return r
 	}, outer, wan)
 	if rejected != "" {
-		return fmt.Errorf("policy_scope:%s", rejected)
+		return scopedPhaseRead{}, fmt.Errorf("policy_scope:%s", rejected)
 	}
+	if e != nil {
+		return scopedPhaseRead{}, e
+	}
+	return scopedPhaseRead{o}, nil
+}
+
+func observePolicyBaseline(ctx context.Context, p readPort, outer outerPort, wan phaseWANRead) error {
+	o, e := observeScopedPhase(ctx, p, outer, wan)
 	if e != nil {
 		return e
 	}
